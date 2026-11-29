@@ -3,6 +3,7 @@
 # Adjectives without "grade" use "more/most" (RBR/RBS + JJ): "the most beautiful".
 
 beautiful
+little
 historical
 national
 loud           grade

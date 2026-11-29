@@ -17,3 +17,6 @@ suddenly     RB  rt=manner
 silently     RB  rt=manner
 politely     RB  rt=manner
 beautifully  RB  rt=manner
+clearly      RB  rt=manner
+perfectly    RB  rt=manner
+aloud        RB  rt=manner

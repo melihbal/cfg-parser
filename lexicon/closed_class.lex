@@ -12,8 +12,8 @@
 
 # ---------------------------------------------------------------- DT
 the        DT
-a          DT   num=sg count=count
-an         DT   num=sg count=count
+a          DT   num=sg count=count init=c
+an         DT   num=sg count=count init=v
 this       DT   num=sg tmp=yes
 that       DT   num=sg tmp=yes
 these      DT   num=pl count=count tmp=yes
@@ -28,11 +28,12 @@ either     DT   num=sg count=count
 neither    DT   num=sg count=count
 all        DT   num=pl|sg
 both       DT   num=pl count=count
-much       DT   num=sg count=mass
-many       DT   num=pl count=count
-few        DT   num=pl count=count
-several    DT   num=pl count=count
 enough     DT
+# quantifiers: PTB tags these JJ; quant=yes, they agree in number/count with the noun
+much       JJ   num=sg count=mass quant=yes
+many       JJ   num=pl count=count quant=yes
+few        JJ   num=pl count=count quant=yes
+several    JJ   num=pl count=count quant=yes
 # ---------------------------------------------------------------- PDT
 all        PDT
 both       PDT  num=pl
@@ -78,10 +79,10 @@ what       WP   case=nom|acc
 whose      WP$
 which      WDT
 what       WDT
-when       WRB
-where      WRB
-why        WRB
-how        WRB
+when       WRB  wtype=time
+where      WRB  wtype=loc
+why        WRB  wtype=reason
+how        WRB  wtype=manner|deg
 # ---------------------------------------------------------------- MD
 # tense: which time adverbs the modal is compatible with
 will       MD   tense=fut
@@ -111,9 +112,11 @@ been       VBN  aux=be lemma=be morph=be+en
 being      VBG  aux=be lemma=be morph=be+ing
 # have (perfect auxiliary): aux=have. Main verb "have" is in verbs.lex.
 have       VB   aux=have lemma=have
-have       VBP  aux=have lemma=have
-'ve        VBP  aux=have lemma=have
-has        VBZ  aux=have lemma=have morph=have+s
+# tense=perf: present perfect is compatible with "already"/"recently"/"today",
+# but not with "yesterday" or "tomorrow"
+have       VBP  aux=have tense=perf lemma=have
+'ve        VBP  aux=have tense=perf lemma=have
+has        VBZ  aux=have tense=perf lemma=have morph=have+s
 had        VBD  aux=have lemma=have morph=have+ed
 'd         VBD  aux=have lemma=have morph=have+ed
 having     VBG  aux=have lemma=have morph=have+ing
@@ -226,14 +229,19 @@ there      RB   rt=place
 everywhere RB   rt=place
 somewhere  RB   rt=place
 home       RB   rt=place
+outside    RB   rt=place
+inside     RB   rt=place
+anywhere   RB   rt=place
 abroad     RB   rt=place
-now        RB   rt=time tense=pres|fut
+now        RB   rt=time tense=pres|fut|perf
 then       RB   rt=time
 soon       RB   rt=time tense=pres|fut
 later      RB   rt=time tense=past|fut
-already    RB   rt=time tense=past|pres
-recently   RB   rt=time tense=past|pres
-lately     RB   rt=time tense=past|pres
+late       RB   rt=time
+# asp: aspectual adverbs, can also stand before the verb ("has already finished")
+already    RB   rt=asp tense=past|pres|perf
+recently   RB   rt=asp tense=past|pres|perf
+lately     RB   rt=time tense=past|pres|perf
 early      RB   rt=time
 again      RB   rt=time
 lastly     RB   rt=seq
@@ -249,7 +257,7 @@ least      RBS
 # ordinary NPs. tense restricts the verb tense they can modify.
 yesterday  NN   tmpn=yes sem=time tense=past
 today      NN   tmpn=yes sem=time
-tonight    NN   tmpn=yes sem=time tense=pres|fut
+tonight    NN   tmpn=yes sem=time tense=pres|fut|perf
 tomorrow   NN   tmpn=yes sem=time tense=pres|fut
 # ---------------------------------------------------------------- JJ (ordinals; PTB tags them JJ)
 # tmp=yes: can start a temporal NP ("last week", "next year")

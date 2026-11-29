@@ -27,12 +27,15 @@
 #    vform   base fin ing en pass inf (verb form required by auxiliaries)
 #    tense   past pres fut (time adverbials must match the verb's tense)
 #    aux     no | be | have | do (main verb vs. auxiliary)
-#    subcat  verb complement frame: intr np np_np pp np_pp pp_pp vpto
+#    subcat  verb complement frame: intr np np_np pp np_pp pp_pp vpto adjp np_vp
 #    pcomp   prepositions the verb's PP complement can start with
 #    pf, pt  preposition form and PP type (loc dir time other of cmp)
 #    sem     semantic class of a noun, restricts PP type
+#    init    v | c: first sound of a word (a/an agreement: "an old box", "*a interesting book")
+#    cmp     yes for bare noun sequences, which can be compound modifiers (Nominal -> Nominal Noun)
 #    mot     motion verb (no location adjuncts)
-#    gap     np if the VP is missing its object (wh-questions, passive)
+#    gap     np if the VP is missing its object (wh-questions, passive),
+#            pp if it is missing its PP complement ("Where did you put the bag _?")
 #    hd      main | cop | aux | ex | coord | inf: what heads the VP
 #            (adjuncts attach to main, copula and existential VPs only)
 #    ord     mod | perf | prog | pass | main: auxiliary order. An auxiliary only
@@ -63,7 +66,7 @@ S[type=decl, tense=?tn] -> NP[case=nom, agr=?ag] VP[vform=fin, agr=?ag, tense=?t
 S[type=decl, tense=?tn] -> NP[case=ex] VP[vform=fin, tense=?tn, gap=no, hd=ex]
 # sentence-initial adjuncts: "Yesterday I ...", "In the morning we ..."
 S[type=decl, tense=?tn] -> NP-TMP[tense=?tn] S[type=decl, tense=?tn]
-S[type=decl, tense=?tn] -> ADVP[rt=time|seq|freq, tense=?tn] S[type=decl, tense=?tn]
+S[type=decl, tense=?tn] -> ADVP[rt=time|seq|freq|asp, tense=?tn] S[type=decl, tense=?tn]
 S[type=decl, tense=?tn] -> PP[pt=time] S[type=decl, tense=?tn]
 
 # imperative: no subject, base form, no past time reference
@@ -83,12 +86,15 @@ SQ[gap=no, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag]
 
 # wh-questions
 SBARQ -> WHADVP SQ[gap=no]                               # When did you come here?
+SBARQ -> WHADVP[wtype=loc] SQ[gap=pp]                    # Where did you put the bag _ ?
 SBARQ -> WHNP[case=acc] SQ[gap=np]                       # What did you buy _ ?
 SBARQ -> WHNP[case=nom, agr=?ag] VP[vform=fin, agr=?ag, gap=no]   # Who came?
 
-WHADVP -> WRB
+WHADVP[wtype=?w] -> WRB[wtype=?w]
 WHNP[case=?c, agr=?ag] -> WP[case=?c, agr=?ag]
 WHNP[agr=?ag] -> WDT|WP$ NOM[agr=?ag]
+WHNP[agr=?ag] -> WHADJP[num=?n, count=?k] NOM[agr=?ag, num=?n, count=?k]   # How many students
+WHADJP[num=?n, count=?k] -> WRB[wtype=deg] JJ[quant=yes, num=?n, count=?k]
 
 # -----------------------------------------------------------------------------
 # Verb phrases headed by a main verb: subcategorisation
@@ -102,10 +108,16 @@ VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=n
 VP[@VH, mot=?mt, gap=?g, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=vpto] VP[vform=inf, gap=?g]
 # source + goal PPs: "I flew from Istanbul to London"
 VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=pp_pp] PP[pf=from] PP[pf=to|into|toward|towards]
+# linking verbs: "The weather has become cold"
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=adjp] ADJP
+# object + bare infinitive: "Let us visit the museum"
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_vp] NP[case=acc] VP[vform=base, gap=no]
 # object gap (wh-questions "What did you buy?", passive "The book was read")
 VP[@VH, mot=?mt, gap=np, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np]
 VP[@VH, mot=?mt, gap=np, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_np] NP[case=acc]
 VP[@VH, mot=?mt, gap=np, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_pp, pcomp=?pf] PP[pf=?pf]
+# PP-complement gap (questions with "where")
+VP[@VH, mot=?mt, gap=pp, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_pp] NP[case=acc]
 
 # -----------------------------------------------------------------------------
 # Copula "be": NP, ADJP, PP or place adverb as predicate
@@ -147,8 +159,8 @@ VP[vform=pass, tense=?tn, gap=no, hd=aux] -> VP[vform=en, tense=?tn, gap=np, hd=
 # -----------------------------------------------------------------------------
 # VP adjuncts (only on main-verb / copula VPs, so each adjunct has one site)
 # -----------------------------------------------------------------------------
-VP[@VA] -> VP[@VA] ADVP[rt=time|place|manner|freq|seq, tense=?tn]
-VP[@VA] -> ADVP[rt=freq|manner, tense=?tn] VP[@VA]
+VP[@VA] -> VP[@VA] ADVP[rt=time|place|manner|freq|seq|asp, tense=?tn]
+VP[@VA] -> ADVP[rt=freq|manner|asp, tense=?tn] VP[@VA]
 VP[@VA] -> VP[@VA] NP-TMP[tense=?tn]
 # PP adjuncts. Location PPs cannot modify directional motion verbs
 # ("*I went in the school"); the two rules are disjoint on mot.
@@ -158,8 +170,9 @@ VP[@VAPP, mot=?mt:yes] -> VP[@VAPP, mot=?mt:yes] PP[pt=time|other]
 # -----------------------------------------------------------------------------
 # Noun phrases
 # -----------------------------------------------------------------------------
-NP[@NF] -> DT[num=?n, count=?k] NOM[@NOMF]
-NP[@NF] -> DT[num=?n, count=?k] CD[num=?n] NOM[@NOMF]
+# a/an: the determiner agrees with the first sound of the next word (init)
+NP[@NF] -> DT[num=?n, count=?k, init=?i] NOM[@NOMF, init=?i]
+NP[@NF] -> DT[num=?n, count=?k, init=?i] CD[num=?n, init=?i] NOM[@NOMF]
 NP[@NF] -> PRP$ NOM[@NOMF]
 NP[@NF] -> NP POS NOM[@NOMF]
 NP[@NF] -> CD[num=?n] NOM[@NOMF]
@@ -179,25 +192,28 @@ NP-TMP[tense=?tn] -> NN[tmpn=yes, tense=?tn]
 NP-TMP[tense=?tn] -> DT|JJ[tmp=yes, tense=?tn, num=?n] NN|NNS|NNP[sem=time, tmpn=no, num=?n]
 
 # nominal (N-bar): head noun with modifiers
-NOM[@NOMF] -> NN|NNS[@NOMF, tmpn=no]
-NOM[@NOMF] -> ADJP[post=no] NOM[@NOMF]
-NOM[@NOMF] -> NN[tmpn=no] NOM[@NOMF]
-NOM[@NOMF] -> NOM[@NOMF] PP[pt=of]
+# init = first sound of the nominal (for a/an); cmp=yes = bare noun sequence
+NOM[@NOMF, init=?i, cmp=yes] -> NN|NNS[@NOMF, tmpn=no, init=?i]
+# adjectives; quantifying adjectives agree in number/count ("many books", "*many money")
+NOM[@NOMF, init=?i, cmp=no] -> ADJP[post=no, init=?i, num=?n, count=?k] NOM[@NOMF]
+# noun compounds, as on the course slides: Nominal -> Nominal Noun ("mathematics homework")
+NOM[@NOMF, init=?i, cmp=yes] -> NOM[cmp=yes, init=?i] NN|NNS[@NOMF, tmpn=no]
+NOM[@NOMF, init=?i, cmp=no] -> NOM[@NOMF, init=?i] PP[pt=of]
 # other PPs inside NPs ("the man with the red car"); the higher cost makes the
 # parser prefer attaching an ambiguous PP to the verb phrase
-NOM[@NOMF] -> NOM[@NOMF] PP[pt=loc|other]   {cost=1.5}
-NOM[agr=3pl, num=pl, count=count, case=?c] -> NOM[case=?c] CC[ctype=and] NOM[case=?c]
+NOM[@NOMF, init=?i, cmp=no] -> NOM[@NOMF, init=?i] PP[pt=loc|other]   {cost=1.5}
+NOM[agr=3pl, num=pl, count=count, case=?c, init=?i, cmp=no] -> NOM[case=?c, init=?i] CC[ctype=and] NOM[case=?c]
 
 # -----------------------------------------------------------------------------
 # Adjective, adverb and prepositional phrases
 # -----------------------------------------------------------------------------
-ADJP[post=no] -> JJ|JJR|JJS
-ADJP[post=no] -> RBR|RBS JJ
-ADJP[post=?p] -> RB[rt=deg] ADJP[post=?p]
+ADJP[post=no, init=?i, num=?n, count=?k] -> JJ|JJR|JJS[init=?i, num=?n, count=?k]
+ADJP[post=no, init=?i] -> RBR|RBS[init=?i] JJ
+ADJP[post=?p, init=?i] -> RB[rt=deg, init=?i] ADJP[post=?p]
 ADJP[post=yes] -> JJ|JJR PP[pt=other|dir|of|cmp|loc]
 
-ADVP[rt=?r, tense=?tn] -> RB[rt=?r:time|place|manner|freq|seq, tense=?tn]
-ADVP[rt=?r] -> RB[rt=deg] ADVP[rt=?r:manner|freq]
+ADVP[rt=?r, tense=?tn] -> RB[rt=?r:time|place|manner|freq|seq|asp, tense=?tn]
+ADVP[rt=?r, tense=?tn] -> RB[rt=deg] ADVP[rt=?r:manner|freq|time, tense=?tn]
 
 # The PP type is the preposition's type restricted by the noun's meaning
 # (sem = PP types a noun can occur in): "in the school" -> loc,

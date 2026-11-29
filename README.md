@@ -67,14 +67,14 @@ Requires Python 3.9+, with no third-party packages. Run these from the repositor
 
 ## Design in brief
 
-- **Grammar.** 87 hand-written rules with Penn Treebank labels (S, SQ, SBARQ, NP,
+- **Grammar.** 93 hand-written rules with Penn Treebank labels (S, SQ, SBARQ, NP,
   VP, PP, ADJP, ADVP, WHNP, WHADVP, NP-TMP), plus NOM for the nominal (N-bar) level.
   Macros, category alternatives (`VBZ|VBP`) and optional symbols (`(RB)`) expand to
-  227 rules, and binarisation gives 301 rules.
+  249 rules, and binarisation gives 329 rules.
 - **CNF.** Long rules are binarised with hidden symbols that carry all of the rule's
   feature variables, so agreement across the split is preserved. Unary rules are
   kept and handled by a unary closure in each chart cell.
-- **Lexicon.** 1157 word forms / 1381 entries. Closed classes are listed nearly in
+- **Lexicon.** 1207 word forms / 1453 entries. Closed classes are listed nearly in
   full. Open-class lemmas are inflected by spelling rules, and irregular forms are
   listed. Each entry has the analysis the parser would get from a morphological
   analyser (e.g. `friends → friend+s`, `went → go+ed`) and a feature bundle.
@@ -89,12 +89,16 @@ Requires Python 3.9+, with no third-party packages. Run these from the repositor
 | Test | Result |
 |---|---|
 | PARSEVAL, 20 gold trees | labelled P/R/F1 = 100%, exact match 100%, tagging 100% |
-| Well-formed sentences accepted | 80/80 |
-| Ill-formed sentences rejected | 47/47 |
+| Well-formed sentences accepted | 92/92 |
+| Ill-formed sentences rejected | 54/54 |
 
-These sets were written together with the grammar, so they show coverage rather than
-performance on unseen text. Sentences from outside the vocabulary or outside the
-covered constructions will fail.
+| Held-out set, first run (100 sentences by another LLM, 80 in vocabulary) | 69/80 = 86.3% |
+
+The main test sets were written together with the grammar, so they show coverage rather
+than performance on unseen text. The held-out set was written by a different LLM without
+access to the grammar, and its first run is the honest score. It has since been used to
+fix the grammar (see [tests/heldout_results.md](tests/heldout_results.md)), so a fresh
+set is needed for the final evaluation.
 
 ## Milestones
 

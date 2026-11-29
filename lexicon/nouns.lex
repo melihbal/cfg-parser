@@ -35,6 +35,7 @@ farmer
 driver
 player
 worker
+team
 guest
 # --- places
 school         count=count|mass   # "go to school"
@@ -103,11 +104,14 @@ bed            count=count|mass   # "go to bed"
 computer
 phone
 key
+hand
 bag
 box
 ball
 pen
 pencil
+paper          count=count|mass
+glass          count=count|mass
 tree
 flower
 fruit          count=count|mass
@@ -122,12 +126,13 @@ question
 answer
 problem
 idea
-meeting
-party
-concert
-festival
-lesson
-exam
+joke
+meeting        sem=time|loc|dir
+party          sem=time|loc|dir
+concert        sem=time|loc|dir
+festival       sem=time|loc|dir
+lesson         sem=time|loc|dir
+exam           sem=time|loc|dir
 homework       count=mass nopl
 job
 dog
@@ -141,9 +146,9 @@ moon
 sun
 sky
 # --- mass / abstract nouns
-dinner         count=count|mass
-breakfast      count=count|mass
-lunch          count=count|mass
+dinner         count=count|mass sem=time|loc|dir   # "after dinner"
+breakfast      count=count|mass sem=time|loc|dir
+lunch          count=count|mass sem=time|loc|dir
 food           count=count|mass
 water          count=mass
 milk           count=mass nopl
@@ -172,7 +177,7 @@ snow           count=mass nopl
 football       count=mass nopl
 english        count=mass nopl
 mathematics    count=mass nopl
-# --- time nouns
+# --- time nouns (meals and events above are also sem=time: "after dinner")
 morning        sem=time
 evening        sem=time
 afternoon      sem=time

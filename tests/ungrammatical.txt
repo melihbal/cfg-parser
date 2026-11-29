@@ -58,3 +58,13 @@ I want go home.
 I enjoy to read.
 I want to went home.
 She decided the book.
+# --- a/an
+I ate a apple.
+She is an university student.
+He is an very old man.
+# --- quantifiers (number / count)
+I have many money.
+How many money do you need?
+# --- present perfect vs. time adverbials
+Mary has finished her homework yesterday.
+She has arrived tomorrow.

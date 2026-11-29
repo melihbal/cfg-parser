@@ -9,6 +9,8 @@
 #             np_pp  object + PP complement    "I put the book on the table", "help me with X"
 #             pp_pp  source + goal PPs         "I flew from Istanbul to London"
 #             vpto   to-infinitive             "I want to go home"
+#             adjp   adjective complement      "The weather has become cold"
+#             np_vp  object + bare infinitive  "Let us visit the museum"
 #   pcomp   prepositions the PP complement may start with ("listen to", "go to")
 #   mot     yes for directional motion verbs (go, come, ...): location PPs ("in the school")
 #           cannot modify them, only direction PPs can be their complements ("go to school")
@@ -46,7 +48,7 @@ eat        past=ate ppart=eaten        subcat=np|intr
 drink      past=drank ppart=drunk      subcat=np|intr
 cook                                   subcat=np|intr|np_np
 make       past=made                   subcat=np|np_np
-take       past=took ppart=taken       subcat=np
+take       past=took ppart=taken       subcat=np|np_pp pcomp=to
 bring      past=brought                subcat=np|np_np|np_pp pcomp=to
 find       past=found                  subcat=np
 lose       past=lost                   subcat=np
@@ -92,6 +94,17 @@ try                                    subcat=np|intr|vpto
 decide                                 subcat=intr|vpto
 plan       dbl                         subcat=np|vpto
 hope                                   subcat=intr|vpto
+# --- linking verbs and object + bare infinitive
+become     past=became ppart=become    subcat=adjp|np
+let        past=let dbl                subcat=np_vp
+# --- more transitive verbs
+feed       past=fed                    subcat=np|np_np
+damage                                 subcat=np
+discuss                                subcat=np
+reach                                  subcat=np
+approach                               subcat=np|intr
+say        past=said                   subcat=np|np_pp pcomp=to
+suggest                                subcat=np|np_pp pcomp=to
 # --- ditransitive / object + PP
 give       past=gave ppart=given       subcat=np_np|np_pp|np pcomp=to
 send       past=sent                   subcat=np_np|np_pp|np pcomp=to
@@ -99,7 +112,7 @@ show                                   subcat=np_np|np_pp|np pcomp=to
 sell       past=sold                   subcat=np_np|np_pp|np pcomp=to
 put        past=put dbl                subcat=np_pp pcomp=on|in|into|under
 # --- verbs with PP complements
-look                                   subcat=intr|pp pcomp=at|for
+look                                   subcat=intr|pp|adjp pcomp=at|for
 wait                                   subcat=intr|pp pcomp=for
 talk                                   subcat=intr|pp pcomp=about|to|with
 think      past=thought                subcat=intr|pp pcomp=about|of

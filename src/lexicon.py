@@ -51,12 +51,28 @@ TAG_DEFAULTS: Dict[str, str] = {
     "VBD":  "vform=fin tense=past aux=no mot=no subcat=none pcomp=none",
     "VBN":  "vform=en aux=no mot=no subcat=none pcomp=none",
     "VBG":  "vform=ing aux=no mot=no subcat=none pcomp=none",
-    "JJ":   "tmp=no",
+    "JJ":   "tmp=no quant=no",
     "RB":   "rt=manner",
     "IN":   "pt=other",
     "TO":   "pt=dir",
     "WP":   "case=nom|acc agr=3sg",
 }
+
+# a/an agreement: tags whose words can follow a determiner, and spelling exceptions
+INIT_TAGS = {"NN", "NNS", "JJ", "JJR", "JJS", "RB", "RBR", "RBS", "CD"}
+VOWEL_SOUND = ("hour", "honest", "honour", "honor", "heir")
+CONSONANT_SOUND = ("uni", "use", "usu", "eu", "one", "once")
+
+
+def initial_sound(word: str) -> str:
+    """'v' if the word starts with a vowel sound (takes "an"), else 'c'."""
+    w = word.lower()
+    if w.startswith(VOWEL_SOUND):
+        return "v"
+    if w.startswith(CONSONANT_SOUND):
+        return "c"
+    return "v" if w[:1] in "aeiou" else "c"
+
 
 ALWAYS_SEM = frozenset({"other", "of", "cmp"})
 VERB_FORMS = ("3sg", "past", "ppart", "ing")
@@ -136,6 +152,8 @@ class Lexicon:
             # sem lists the PP types a noun can head; the purely functional
             # types (other, of, cmp) are compatible with every noun.
             feats["sem"] = feats["sem"] | ALWAYS_SEM  # type: ignore[operator]
+        if tag in INIT_TAGS and "init" not in feats:
+            feats["init"] = frozenset([initial_sound(word)])
         if tag in ("IN", "TO") and "pf" not in feats:
             feats["pf"] = frozenset([word.lower()])
         if tag == "CC" and "ctype" not in feats:

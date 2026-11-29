@@ -1,4 +1,4 @@
-# CNF version: 301 rules (269 binary, 32 unary)
+# CNF version: 329 rules (297 binary, 32 unary)
 %start ROOT
 
 ROOT -> S[type=decl|imp]
@@ -10,7 +10,7 @@ ROOT -> SBARQ .[ptype=q]
 S[tense=?tn, type=decl] -> NP[agr=?ag, case=nom] VP[agr=?ag, gap=no, hd=aux|coord|cop|main, tense=?tn, vform=fin]
 S[tense=?tn, type=decl] -> NP[case=ex] VP[gap=no, hd=ex, tense=?tn, vform=fin]
 S[tense=?tn, type=decl] -> NP-TMP[tense=?tn] S[tense=?tn, type=decl]
-S[tense=?tn, type=decl] -> ADVP[rt=freq|seq|time, tense=?tn] S[tense=?tn, type=decl]
+S[tense=?tn, type=decl] -> ADVP[rt=asp|freq|seq|time, tense=?tn] S[tense=?tn, type=decl]
 S[tense=?tn, type=decl] -> PP[pt=time] S[tense=?tn, type=decl]
 S[type=imp] -> VP[gap=no, tense=fut|pres, vform=base]
 S[type=imp] -> UH VP[gap=no, tense=fut|pres, vform=base]
@@ -65,12 +65,15 @@ SQ[gap=no, tense=?tn] -> VBP[agr=?ag, aux=be, tense=?tn] @36.0[_ag=?ag, _tn=?tn]
 SQ[gap=no, tense=?tn] -> VBD[agr=?ag, aux=be, tense=?tn] @37.0[_ag=?ag, _tn=?tn]
 @37.0[_ag=?ag, _tn=?tn] -> NP[agr=?ag, case=nom] ADVP[rt=place]  {cost=0}
 SBARQ -> WHADVP SQ[gap=no]
+SBARQ -> WHADVP[wtype=loc] SQ[gap=pp]
 SBARQ -> WHNP[case=acc] SQ[gap=np]
 SBARQ -> WHNP[agr=?ag, case=nom] VP[agr=?ag, gap=no, vform=fin]
-WHADVP -> WRB
+WHADVP[wtype=?w] -> WRB[wtype=?w]
 WHNP[agr=?ag, case=?c] -> WP[agr=?ag, case=?c]
 WHNP[agr=?ag] -> WDT NOM[agr=?ag]
 WHNP[agr=?ag] -> WP$ NOM[agr=?ag]
+WHNP[agr=?ag] -> WHADJP[count=?k, num=?n] NOM[agr=?ag, count=?k, num=?n]
+WHADJP[count=?k, num=?n] -> WRB[wtype=deg] JJ[count=?k, num=?n, quant=yes]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=intr, tense=?tn, vform=?vf]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=intr, tense=?tn, vform=?vf]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=intr, tense=?tn, vform=?vf]
@@ -83,54 +86,72 @@ VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=np, tense=?tn, vform=?vf] NP[case=acc]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=np, tense=?tn, vform=?vf] NP[case=acc]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=np, tense=?tn, vform=?vf] NP[case=acc]
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @57.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
-@57.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @58.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
-@58.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @59.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
-@59.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @60.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @60.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
 @60.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @61.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @61.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
 @61.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @62.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @62.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
 @62.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @63.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@63.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @64.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@64.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=np_np, tense=?tn, vform=?vf] @65.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@65.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] NP[case=acc]  {cost=0}
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=pp, tense=?tn, vform=?vf] PP[pf=?pf]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=pp, tense=?tn, vform=?vf] PP[pf=?pf]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=pp, tense=?tn, vform=?vf] PP[pf=?pf]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=pp, tense=?tn, vform=?vf] PP[pf=?pf]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=pp, tense=?tn, vform=?vf] PP[pf=?pf]
 VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=pp, tense=?tn, vform=?vf] PP[pf=?pf]
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @69.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
-@69.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @70.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
-@70.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @71.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
-@71.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @72.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @72.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
 @72.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @73.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @73.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
 @73.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @74.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @74.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
 @74.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @75.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
+@75.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @76.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
+@76.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] @77.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf]
+@77.0[_ag=?ag, _mt=?mt, _pf=?pf, _tn=?tn, _vf=?vf] -> NP[case=acc] PP[pf=?pf]  {cost=0}
 VP[agr=?ag, gap=?g, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=vpto, tense=?tn, vform=?vf] VP[gap=?g, vform=inf]
 VP[agr=?ag, gap=?g, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=vpto, tense=?tn, vform=?vf] VP[gap=?g, vform=inf]
 VP[agr=?ag, gap=?g, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=vpto, tense=?tn, vform=?vf] VP[gap=?g, vform=inf]
 VP[agr=?ag, gap=?g, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=vpto, tense=?tn, vform=?vf] VP[gap=?g, vform=inf]
 VP[agr=?ag, gap=?g, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=vpto, tense=?tn, vform=?vf] VP[gap=?g, vform=inf]
 VP[agr=?ag, gap=?g, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=vpto, tense=?tn, vform=?vf] VP[gap=?g, vform=inf]
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @81.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
-@81.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @82.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
-@82.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @83.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
-@83.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @84.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @84.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
 @84.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @85.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @85.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
 @85.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
-VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @86.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @86.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
 @86.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @87.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@87.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @88.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@88.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=pp_pp, tense=?tn, vform=?vf] @89.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@89.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> PP[pf=from] PP[pf=into|to|toward|towards]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=adjp, tense=?tn, vform=?vf] ADJP
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=adjp, tense=?tn, vform=?vf] ADJP
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=adjp, tense=?tn, vform=?vf] ADJP
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=adjp, tense=?tn, vform=?vf] ADJP
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=adjp, tense=?tn, vform=?vf] ADJP
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=adjp, tense=?tn, vform=?vf] ADJP
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=np_vp, tense=?tn, vform=?vf] @96.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@96.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] VP[gap=no, vform=base]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=np_vp, tense=?tn, vform=?vf] @97.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@97.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] VP[gap=no, vform=base]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=np_vp, tense=?tn, vform=?vf] @98.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@98.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] VP[gap=no, vform=base]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=np_vp, tense=?tn, vform=?vf] @99.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@99.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] VP[gap=no, vform=base]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=np_vp, tense=?tn, vform=?vf] @100.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@100.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] VP[gap=no, vform=base]  {cost=0}
+VP[agr=?ag, gap=no, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=np_vp, tense=?tn, vform=?vf] @101.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf]
+@101.0[_ag=?ag, _mt=?mt, _tn=?tn, _vf=?vf] -> NP[case=acc] VP[gap=no, vform=base]  {cost=0}
 VP[agr=?ag, gap=np, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=np, tense=?tn, vform=?vf]
 VP[agr=?ag, gap=np, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=np, tense=?tn, vform=?vf]
 VP[agr=?ag, gap=np, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=np, tense=?tn, vform=?vf]
@@ -149,6 +170,12 @@ VP[agr=?ag, gap=np, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr
 VP[agr=?ag, gap=np, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] PP[pf=?pf]
 VP[agr=?ag, gap=np, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] PP[pf=?pf]
 VP[agr=?ag, gap=np, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, pcomp=?pf, subcat=np_pp, tense=?tn, vform=?vf] PP[pf=?pf]
+VP[agr=?ag, gap=pp, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=no, mot=?mt, subcat=np_pp, tense=?tn, vform=?vf] NP[case=acc]
+VP[agr=?ag, gap=pp, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=no, mot=?mt, subcat=np_pp, tense=?tn, vform=?vf] NP[case=acc]
+VP[agr=?ag, gap=pp, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=no, mot=?mt, subcat=np_pp, tense=?tn, vform=?vf] NP[case=acc]
+VP[agr=?ag, gap=pp, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=no, mot=?mt, subcat=np_pp, tense=?tn, vform=?vf] NP[case=acc]
+VP[agr=?ag, gap=pp, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=no, mot=?mt, subcat=np_pp, tense=?tn, vform=?vf] NP[case=acc]
+VP[agr=?ag, gap=pp, hd=main, mot=?mt, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=no, mot=?mt, subcat=np_pp, tense=?tn, vform=?vf] NP[case=acc]
 VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=be, tense=?tn, vform=?vf] NP[case=acc|nom]
 VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] NP[case=acc|nom]
 VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] NP[case=acc|nom]
@@ -173,96 +200,96 @@ VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?
 VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] ADVP[rt=place]
 VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=be, tense=?tn, vform=?vf] ADVP[rt=place]
 VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=be, tense=?tn, vform=?vf] ADVP[rt=place]
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @129.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@129.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] NP[case=acc|nom]  {cost=0}
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @130.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@130.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] NP[case=acc|nom]  {cost=0}
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @131.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@131.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] NP[case=acc|nom]  {cost=0}
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @132.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@132.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] ADJP  {cost=0}
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @133.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@133.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] ADJP  {cost=0}
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @134.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@134.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] ADJP  {cost=0}
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @135.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@135.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] PP[pt=loc|other|time]  {cost=0}
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @136.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@136.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] PP[pt=loc|other|time]  {cost=0}
-VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @137.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@137.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] PP[pt=loc|other|time]  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @150.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@150.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] NP[case=acc|nom]  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @151.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@151.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] NP[case=acc|nom]  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @152.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@152.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] NP[case=acc|nom]  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @153.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@153.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] ADJP  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @154.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@154.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] ADJP  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @155.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@155.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] ADJP  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @156.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@156.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] PP[pt=loc|other|time]  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @157.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@157.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] PP[pt=loc|other|time]  {cost=0}
+VP[agr=?ag, gap=no, hd=cop, mot=no, ord=main, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @158.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@158.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] PP[pt=loc|other|time]  {cost=0}
 VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBZ[agr=?ag, aux=be, tense=?tn] NP[agr=?ag]
-VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBZ[agr=?ag, aux=be, tense=?tn] @139.0[_ag=?ag, _tn=?tn]
-@139.0[_ag=?ag, _tn=?tn] -> RB[rt=neg] NP[agr=?ag]  {cost=0}
+VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBZ[agr=?ag, aux=be, tense=?tn] @160.0[_ag=?ag, _tn=?tn]
+@160.0[_ag=?ag, _tn=?tn] -> RB[rt=neg] NP[agr=?ag]  {cost=0}
 VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBP[agr=?ag, aux=be, tense=?tn] NP[agr=?ag]
-VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBP[agr=?ag, aux=be, tense=?tn] @141.0[_ag=?ag, _tn=?tn]
-@141.0[_ag=?ag, _tn=?tn] -> RB[rt=neg] NP[agr=?ag]  {cost=0}
+VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBP[agr=?ag, aux=be, tense=?tn] @162.0[_ag=?ag, _tn=?tn]
+@162.0[_ag=?ag, _tn=?tn] -> RB[rt=neg] NP[agr=?ag]  {cost=0}
 VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBD[agr=?ag, aux=be, tense=?tn] NP[agr=?ag]
-VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBD[agr=?ag, aux=be, tense=?tn] @143.0[_ag=?ag, _tn=?tn]
-@143.0[_ag=?ag, _tn=?tn] -> RB[rt=neg] NP[agr=?ag]  {cost=0}
-VP[agr=?ag, gap=no, hd=coord, ord=main, tense=?tn, vform=?vf] -> VP[agr=?ag, gap=no, hd=aux|cop|main, tense=?tn, vform=?vf] @144.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@144.0[_ag=?ag, _tn=?tn, _vf=?vf] -> CC[ctype=and|but|or] VP[agr=?ag, gap=no, hd=aux|cop|main, tense=?tn, vform=?vf]  {cost=0}
+VP[agr=?ag, gap=no, hd=ex, mot=no, ord=main, tense=?tn, vform=fin] -> VBD[agr=?ag, aux=be, tense=?tn] @164.0[_ag=?ag, _tn=?tn]
+@164.0[_ag=?ag, _tn=?tn] -> RB[rt=neg] NP[agr=?ag]  {cost=0}
+VP[agr=?ag, gap=no, hd=coord, ord=main, tense=?tn, vform=?vf] -> VP[agr=?ag, gap=no, hd=aux|cop|main, tense=?tn, vform=?vf] @165.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@165.0[_ag=?ag, _tn=?tn, _vf=?vf] -> CC[ctype=and|but|or] VP[agr=?ag, gap=no, hd=aux|cop|main, tense=?tn, vform=?vf]  {cost=0}
 VP[agr=?ag, gap=?g, hd=aux, ord=mod, tense=?tn, vform=fin] -> MD[tense=?tn] VP[gap=?g, tense=?tn, vform=base]
-VP[agr=?ag, gap=?g, hd=aux, ord=mod, tense=?tn, vform=fin] -> MD[tense=?tn] @146.0[_ag=?ag, _g=?g, _tn=?tn]
-@146.0[_ag=?ag, _g=?g, _tn=?tn] -> RB[rt=neg] VP[gap=?g, tense=?tn, vform=base]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=mod, tense=?tn, vform=fin] -> MD[tense=?tn] @167.0[_ag=?ag, _g=?g, _tn=?tn]
+@167.0[_ag=?ag, _g=?g, _tn=?tn] -> RB[rt=neg] VP[gap=?g, tense=?tn, vform=base]  {cost=0}
 VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBZ[agr=?ag, aux=do, tense=?tn] VP[gap=?g, hd=main, tense=?tn, vform=base]
-VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBZ[agr=?ag, aux=do, tense=?tn] @148.0[_ag=?ag, _g=?g, _tn=?tn]
-@148.0[_ag=?ag, _g=?g, _tn=?tn] -> RB[rt=neg] VP[gap=?g, hd=main, tense=?tn, vform=base]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBZ[agr=?ag, aux=do, tense=?tn] @169.0[_ag=?ag, _g=?g, _tn=?tn]
+@169.0[_ag=?ag, _g=?g, _tn=?tn] -> RB[rt=neg] VP[gap=?g, hd=main, tense=?tn, vform=base]  {cost=0}
 VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBP[agr=?ag, aux=do, tense=?tn] VP[gap=?g, hd=main, tense=?tn, vform=base]
-VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBP[agr=?ag, aux=do, tense=?tn] @150.0[_ag=?ag, _g=?g, _tn=?tn]
-@150.0[_ag=?ag, _g=?g, _tn=?tn] -> RB[rt=neg] VP[gap=?g, hd=main, tense=?tn, vform=base]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBP[agr=?ag, aux=do, tense=?tn] @171.0[_ag=?ag, _g=?g, _tn=?tn]
+@171.0[_ag=?ag, _g=?g, _tn=?tn] -> RB[rt=neg] VP[gap=?g, hd=main, tense=?tn, vform=base]  {cost=0}
 VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBD[agr=?ag, aux=do, tense=?tn] VP[gap=?g, hd=main, tense=?tn, vform=base]
-VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBD[agr=?ag, aux=do, tense=?tn] @152.0[_ag=?ag, _g=?g, _tn=?tn]
-@152.0[_ag=?ag, _g=?g, _tn=?tn] -> RB[rt=neg] VP[gap=?g, hd=main, tense=?tn, vform=base]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=main, tense=?tn, vform=fin] -> VBD[agr=?ag, aux=do, tense=?tn] @173.0[_ag=?ag, _g=?g, _tn=?tn]
+@173.0[_ag=?ag, _g=?g, _tn=?tn] -> RB[rt=neg] VP[gap=?g, hd=main, tense=?tn, vform=base]  {cost=0}
 VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=have, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]
 VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=have, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]
 VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=have, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]
 VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=have, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]
 VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=have, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]
 VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=have, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]
-VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=have, tense=?tn, vform=?vf] @159.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
-@159.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]  {cost=0}
-VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=have, tense=?tn, vform=?vf] @160.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
-@160.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]  {cost=0}
-VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=have, tense=?tn, vform=?vf] @161.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
-@161.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=have, tense=?tn, vform=?vf] @180.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
+@180.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=have, tense=?tn, vform=?vf] @181.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
+@181.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=perf, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=have, tense=?tn, vform=?vf] @182.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
+@182.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass|prog, tense=?tn, vform=en]  {cost=0}
 VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]
 VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]
 VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]
 VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]
 VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]
 VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]
-VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @168.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
-@168.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]  {cost=0}
-VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @169.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
-@169.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]  {cost=0}
-VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @170.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
-@170.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @189.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
+@189.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @190.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
+@190.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]  {cost=0}
+VP[agr=?ag, gap=?g, hd=aux, ord=prog, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @191.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf]
+@191.0[_ag=?ag, _g=?g, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[gap=?g, ord=main|pass, tense=?tn, vform=ing]  {cost=0}
 VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VB[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[tense=?tn, vform=pass]
 VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[tense=?tn, vform=pass]
 VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[tense=?tn, vform=pass]
 VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[tense=?tn, vform=pass]
 VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBN[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[tense=?tn, vform=pass]
 VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBG[agr=?ag, aux=be, tense=?tn, vform=?vf] VP[tense=?tn, vform=pass]
-VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @177.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@177.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[tense=?tn, vform=pass]  {cost=0}
-VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @178.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@178.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[tense=?tn, vform=pass]  {cost=0}
-VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @179.0[_ag=?ag, _tn=?tn, _vf=?vf]
-@179.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[tense=?tn, vform=pass]  {cost=0}
+VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBZ[agr=?ag, aux=be, tense=?tn, vform=?vf] @198.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@198.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[tense=?tn, vform=pass]  {cost=0}
+VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBP[agr=?ag, aux=be, tense=?tn, vform=?vf] @199.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@199.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[tense=?tn, vform=pass]  {cost=0}
+VP[agr=?ag, gap=no, hd=aux, ord=pass, tense=?tn, vform=?vf] -> VBD[agr=?ag, aux=be, tense=?tn, vform=?vf] @200.0[_ag=?ag, _tn=?tn, _vf=?vf]
+@200.0[_ag=?ag, _tn=?tn, _vf=?vf] -> RB[rt=neg] VP[tense=?tn, vform=pass]  {cost=0}
 VP[gap=?g, hd=inf, vform=inf] -> TO VP[gap=?g, vform=base]
 VP[gap=no, hd=aux, tense=?tn, vform=pass] -> VP[gap=np, hd=main, tense=?tn, vform=en]
-VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf] -> VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf] ADVP[rt=freq|manner|place|seq|time, tense=?tn]
-VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf] -> ADVP[rt=freq|manner, tense=?tn] VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf]
+VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf] -> VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf] ADVP[rt=asp|freq|manner|place|seq|time, tense=?tn]
+VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf] -> ADVP[rt=asp|freq|manner, tense=?tn] VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf]
 VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf] -> VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt, ord=?o, tense=?tn, vform=?vf] NP-TMP[tense=?tn]
 VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt:no, ord=?o, tense=?tn, vform=?vf] -> VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt:no, ord=?o, tense=?tn, vform=?vf] PP[pt=loc|other|time]
 VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt:yes, ord=?o, tense=?tn, vform=?vf] -> VP[agr=?ag, gap=?g, hd=?hd:cop|ex|main, mot=?mt:yes, ord=?o, tense=?tn, vform=?vf] PP[pt=other|time]
-NP[agr=?ag, case=?c, num=?n, sem=?s] -> DT[count=?k, num=?n] NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]
-NP[agr=?ag, case=?c, num=?n, sem=?s] -> DT[count=?k, num=?n] @188.0[_ag=?ag, _c=?c, _k=?k, _n=?n, _s=?s]
-@188.0[_ag=?ag, _c=?c, _k=?k, _n=?n, _s=?s] -> CD[num=?n] NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]  {cost=0}
+NP[agr=?ag, case=?c, num=?n, sem=?s] -> DT[count=?k, init=?i, num=?n] NOM[agr=?ag, case=?c, count=?k, init=?i, num=?n, sem=?s]
+NP[agr=?ag, case=?c, num=?n, sem=?s] -> DT[count=?k, init=?i, num=?n] @209.0[_ag=?ag, _c=?c, _i=?i, _k=?k, _n=?n, _s=?s]
+@209.0[_ag=?ag, _c=?c, _i=?i, _k=?k, _n=?n, _s=?s] -> CD[init=?i, num=?n] NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]  {cost=0}
 NP[agr=?ag, case=?c, num=?n, sem=?s] -> PRP$ NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]
-NP[agr=?ag, case=?c, num=?n, sem=?s] -> NP @190.0[_ag=?ag, _c=?c, _k=?k, _n=?n, _s=?s]
-@190.0[_ag=?ag, _c=?c, _k=?k, _n=?n, _s=?s] -> POS NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]  {cost=0}
+NP[agr=?ag, case=?c, num=?n, sem=?s] -> NP @211.0[_ag=?ag, _c=?c, _k=?k, _n=?n, _s=?s]
+@211.0[_ag=?ag, _c=?c, _k=?k, _n=?n, _s=?s] -> POS NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]  {cost=0}
 NP[agr=?ag, case=?c, num=?n, sem=?s] -> CD[num=?n] NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]
 NP[agr=?ag, case=?c, num=?n, sem=?s] -> PDT[num=?n] NP[agr=?ag, case=?c, num=?n, sem=?s]
 NP[agr=?ag, case=?c, num=?n, sem=?s] -> NOM[agr=?ag, case=?c, num=?n:pl, sem=?s]
@@ -271,10 +298,10 @@ NP[agr=?ag, case=?c, num=?n, sem=?s] -> NNP[agr=?ag, case=?c, num=?n, sem=?s]
 NP[agr=?ag, case=?c, num=?n, sem=?s] -> NNPS[agr=?ag, case=?c, num=?n, sem=?s]
 NP[case=ex, ex=yes] -> EX
 NP[agr=?ag, case=?c, sem=?s] -> PRP[agr=?ag, case=?c, sem=?s]
-NP[agr=3pl, case=?c, num=pl] -> NP[case=?c] @199.0[_c=?c]
-@199.0[_c=?c] -> CC[ctype=and] NP[case=?c]  {cost=0}
-NP[agr=?ag, case=?c, num=?n] -> NP[case=?c] @200.0[_ag=?ag, _c=?c, _n=?n]
-@200.0[_ag=?ag, _c=?c, _n=?n] -> CC[ctype=nor|or] NP[agr=?ag, case=?c, num=?n]  {cost=0}
+NP[agr=3pl, case=?c, num=pl] -> NP[case=?c] @220.0[_c=?c]
+@220.0[_c=?c] -> CC[ctype=and] NP[case=?c]  {cost=0}
+NP[agr=?ag, case=?c, num=?n] -> NP[case=?c] @221.0[_ag=?ag, _c=?c, _n=?n]
+@221.0[_ag=?ag, _c=?c, _n=?n] -> CC[ctype=nor|or] NP[agr=?ag, case=?c, num=?n]  {cost=0}
 NP-TMP[tense=?tn] -> NN[tense=?tn, tmpn=yes]
 NP-TMP[tense=?tn] -> DT[num=?n, tense=?tn, tmp=yes] NN[num=?n, sem=time, tmpn=no]
 NP-TMP[tense=?tn] -> DT[num=?n, tense=?tn, tmp=yes] NNS[num=?n, sem=time, tmpn=no]
@@ -282,23 +309,24 @@ NP-TMP[tense=?tn] -> DT[num=?n, tense=?tn, tmp=yes] NNP[num=?n, sem=time, tmpn=n
 NP-TMP[tense=?tn] -> JJ[num=?n, tense=?tn, tmp=yes] NN[num=?n, sem=time, tmpn=no]
 NP-TMP[tense=?tn] -> JJ[num=?n, tense=?tn, tmp=yes] NNS[num=?n, sem=time, tmpn=no]
 NP-TMP[tense=?tn] -> JJ[num=?n, tense=?tn, tmp=yes] NNP[num=?n, sem=time, tmpn=no]
-NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s] -> NN[agr=?ag, case=?c, count=?k, num=?n, sem=?s, tmpn=no]
-NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s] -> NNS[agr=?ag, case=?c, count=?k, num=?n, sem=?s, tmpn=no]
-NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s] -> ADJP[post=no] NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]
-NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s] -> NN[tmpn=no] NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]
-NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s] -> NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s] PP[pt=of]
-NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s] -> NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s] PP[pt=loc|other]  {cost=1.5}
-NOM[agr=3pl, case=?c, count=count, num=pl] -> NOM[case=?c] @214.0[_c=?c]
-@214.0[_c=?c] -> CC[ctype=and] NOM[case=?c]  {cost=0}
-ADJP[post=no] -> JJ
-ADJP[post=no] -> JJR
-ADJP[post=no] -> JJS
-ADJP[post=no] -> RBR JJ
-ADJP[post=no] -> RBS JJ
-ADJP[post=?p] -> RB[rt=deg] ADJP[post=?p]
+NOM[agr=?ag, case=?c, cmp=yes, count=?k, init=?i, num=?n, sem=?s] -> NN[agr=?ag, case=?c, count=?k, init=?i, num=?n, sem=?s, tmpn=no]
+NOM[agr=?ag, case=?c, cmp=yes, count=?k, init=?i, num=?n, sem=?s] -> NNS[agr=?ag, case=?c, count=?k, init=?i, num=?n, sem=?s, tmpn=no]
+NOM[agr=?ag, case=?c, cmp=no, count=?k, init=?i, num=?n, sem=?s] -> ADJP[count=?k, init=?i, num=?n, post=no] NOM[agr=?ag, case=?c, count=?k, num=?n, sem=?s]
+NOM[agr=?ag, case=?c, cmp=yes, count=?k, init=?i, num=?n, sem=?s] -> NOM[cmp=yes, init=?i] NN[agr=?ag, case=?c, count=?k, num=?n, sem=?s, tmpn=no]
+NOM[agr=?ag, case=?c, cmp=yes, count=?k, init=?i, num=?n, sem=?s] -> NOM[cmp=yes, init=?i] NNS[agr=?ag, case=?c, count=?k, num=?n, sem=?s, tmpn=no]
+NOM[agr=?ag, case=?c, cmp=no, count=?k, init=?i, num=?n, sem=?s] -> NOM[agr=?ag, case=?c, count=?k, init=?i, num=?n, sem=?s] PP[pt=of]
+NOM[agr=?ag, case=?c, cmp=no, count=?k, init=?i, num=?n, sem=?s] -> NOM[agr=?ag, case=?c, count=?k, init=?i, num=?n, sem=?s] PP[pt=loc|other]  {cost=1.5}
+NOM[agr=3pl, case=?c, cmp=no, count=count, init=?i, num=pl] -> NOM[case=?c, init=?i] @236.0[_c=?c, _i=?i]
+@236.0[_c=?c, _i=?i] -> CC[ctype=and] NOM[case=?c]  {cost=0}
+ADJP[count=?k, init=?i, num=?n, post=no] -> JJ[count=?k, init=?i, num=?n]
+ADJP[count=?k, init=?i, num=?n, post=no] -> JJR[count=?k, init=?i, num=?n]
+ADJP[count=?k, init=?i, num=?n, post=no] -> JJS[count=?k, init=?i, num=?n]
+ADJP[init=?i, post=no] -> RBR[init=?i] JJ
+ADJP[init=?i, post=no] -> RBS[init=?i] JJ
+ADJP[init=?i, post=?p] -> RB[init=?i, rt=deg] ADJP[post=?p]
 ADJP[post=yes] -> JJ PP[pt=cmp|dir|loc|of|other]
 ADJP[post=yes] -> JJR PP[pt=cmp|dir|loc|of|other]
-ADVP[rt=?r, tense=?tn] -> RB[rt=?r:freq|manner|place|seq|time, tense=?tn]
-ADVP[rt=?r] -> RB[rt=deg] ADVP[rt=?r:freq|manner]
+ADVP[rt=?r, tense=?tn] -> RB[rt=?r:asp|freq|manner|place|seq|time, tense=?tn]
+ADVP[rt=?r, tense=?tn] -> RB[rt=deg] ADVP[rt=?r:freq|manner|time, tense=?tn]
 PP[pf=?f, pt=?t] -> IN[pf=?f, pt=?t] NP[case=acc, sem=?t]
 PP[pf=?f, pt=?t] -> TO[pf=?f, pt=?t] NP[case=acc, sem=?t]

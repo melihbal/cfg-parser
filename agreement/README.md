@@ -36,6 +36,8 @@ the lexicon says otherwise.
 |---|---|---|---|---|
 | 1 | Subject–verb (person, number) | `agr` | `S -> NP[case=nom, agr=?a] VP[vform=fin, agr=?a]` | \*I buys a gift. / \*They was happy. |
 | 2 | Determiner–noun number | `num` | `NP -> DT[num=?n, count=?k] NOM[num=?n, count=?k]` | \*I read a historical novels. / \*These book is … |
+| 2b | a / an | `init` | `NP -> DT[init=?i] NOM[init=?i]`; `init` (v/c) is the first sound of a word, carried up from the leftmost word of NOM/ADJP | \*She read a interesting book. / \*an university |
+| 2c | Quantifier–noun number/count | `num`, `count`, `quant` | `NOM -> ADJP[num=?n, count=?k] NOM[num=?n, count=?k]` (many = pl count, much = sg mass) | \*I have many money. |
 | 3 | Count vs. mass nouns | `count` | bare NP only for plural or mass: `NP -> NOM[num=pl]`, `NP -> NOM[num=sg, count=mass]`; `a` is `count=count` | \*I bought present. / \*A music is loud. |
 | 4 | Pronoun case | `case` | subject `NP[case=nom]`, object / prepositional object `NP[case=acc]` | \*Me bought a present. / \*I helped she. |
 | 5 | Tense vs. time adverbials | `tense` | adjuncts share the VP's tense: `VP[tense=?t] -> VP[tense=?t] NP-TMP[tense=?t]`; auxiliaries pass their tense down: `VP -> MD[tense=?t] VP[vform=base, tense=?t]` | \*I will help my father yesterday. / \*We have visited Istanbul yesterday. |
@@ -56,10 +58,12 @@ the lexicon says otherwise.
 bare VP such as *help my father yesterday* has no tense of its own, so the adverbial
 gives it `tense=past`. The modal then requires its complement to share its own tense
 (`will` = `fut`), and `{past} ∩ {fut} = ∅` blocks the parse. Adverbial tense values
-are value sets: `yesterday` = past, `tonight`/`tomorrow` = pres|fut (*I am leaving
-tomorrow*), `today` = unconstrained, `last` = past, `next` = pres|fut. Because the
-perfect *have* is present tense, *\*have visited … yesterday* is rejected, which
-matches English.
+are value sets: `already`/`recently`/`lately` = past|pres|perf, `yesterday` = past, `tonight`/`tomorrow` = pres|fut (*I am leaving
+tomorrow*), `today` = unconstrained, `last` = past, `next` = pres|fut. The present
+perfect (*have*, *has*) gets its own value `perf`. It is compatible with *already*,
+*recently*, *now*, *today* and *tonight*, but not with *yesterday* (past only) or
+*tomorrow*, so *\*We have visited Istanbul yesterday* and *\*She has arrived tomorrow*
+are both rejected, as in English.
 
 **Passive (9).** The participle VP of a transitive verb can be built with its object
 missing (`gap=np`), and only such a VP can become a passive VP. *read the book* has
@@ -92,7 +96,9 @@ site, which avoids spurious ambiguity between *[will [attend … tonight]]* and
 ## Limitations (known)
 
 - Predicate-nominal number (*\*They are a student*) is not checked.
-- Selectional restrictions beyond PP types are not modelled (*\*The table ate the book* parses).
+- Selectional restrictions beyond PP types are not modelled (*\*The table ate the book* parses,
+  and so does *\*They laughed on the joke*, with *on the joke* read as a location).
+- Duration NPs without *for* (*I waited an hour*) are not covered.
 - *wh*-questions cover adverbial wh-words, subject *who/what* and object gaps, but not
   preposition stranding (*Who did you listen to?*).
 - No sub-clauses (by design of the project).

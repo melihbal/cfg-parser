@@ -7,6 +7,9 @@
 2. Grammaticality judgements: the share of well-formed sentences accepted
    (``tests/grammatical.txt``) and ill-formed sentences rejected
    (``tests/ungrammatical.txt``).
+3. The same on the held-out sets (``tests/heldout_*.txt``, written by another
+   LLM without access to the grammar). Sentences with out-of-vocabulary words
+   are counted separately.
 
     python -m src.evaluate [-v]
 """
@@ -103,6 +106,27 @@ def judgements(parser, verbose: bool = False) -> Tuple[int, int, int, int]:
     return accepted, len(good), rejected, len(bad)
 
 
+def heldout(parser, verbose: bool = False) -> None:
+    for name, want_ok in (("heldout_grammatical.txt", True), ("heldout_ungrammatical.txt", False)):
+        path = TESTS / name
+        if not path.exists():
+            continue
+        correct = in_vocab = oov = 0
+        for s in read_sentences(path):
+            result = parser.parse(s)
+            if result.unknown:
+                oov += 1
+                continue
+            in_vocab += 1
+            if result.ok == want_ok:
+                correct += 1
+            elif verbose:
+                print(f"  wrong: {'' if want_ok else '*'}{s}")
+        verb = "accepted" if want_ok else "rejected"
+        print(f"  {name:<26} {verb} {correct}/{in_vocab} in-vocabulary "
+              f"({correct / max(in_vocab, 1):.2%}); {oov} out-of-vocabulary")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-v", "--verbose", action="store_true", help="per-sentence details")
@@ -125,6 +149,9 @@ def main(argv=None) -> int:
     print(f"  well-formed accepted {acc}/{n_good} ({acc / n_good:.2%})")
     print(f"  ill-formed rejected  {rej}/{n_bad} ({rej / n_bad:.2%})")
     print(f"  overall accuracy     {(acc + rej) / (n_good + n_bad):.2%}")
+
+    print("\nHeld-out judgements (see tests/heldout_results.md)")
+    heldout(parser, args.verbose)
     return 0
 
 
