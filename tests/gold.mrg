@@ -16,7 +16,7 @@
 
 # 3
 (ROOT (S (NP (PRP I))
-         (VP (VP (VP (VBD helped) (NP (PRP$ my) (NOM (NN mother))))
+         (VP (VP (VBD helped) (NP (PRP$ my) (NOM (NN mother)))
                  (PP (IN with) (NP (NOM (NN dinner)))))
              (NP-TMP (NN yesterday))))
       (. .))

@@ -251,9 +251,16 @@ yesterday  NN   tmpn=yes sem=time tense=past
 today      NN   tmpn=yes sem=time
 tonight    NN   tmpn=yes sem=time tense=pres|fut
 tomorrow   NN   tmpn=yes sem=time tense=pres|fut
-# ---------------------------------------------------------------- JJ (temporal)
+# ---------------------------------------------------------------- JJ (ordinals; PTB tags them JJ)
+# tmp=yes: can start a temporal NP ("last week", "next year")
 last       JJ   tmp=yes tense=past
 next       JJ   tmp=yes tense=pres|fut
+first      JJ
+second     JJ
+third      JJ
+fourth     JJ
+fifth      JJ
+other      JJ
 # ---------------------------------------------------------------- misc
 there      EX
 's         POS

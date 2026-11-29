@@ -24,17 +24,20 @@
 #    num     determiner-noun agreement: sg pl
 #    count   count | mass (bare singular NPs only with mass nouns)
 #    case    nom | acc (subject vs. object/prepositional object pronouns)
-#    vform   base fin ing en pass (verb form required by auxiliaries)
+#    vform   base fin ing en pass inf (verb form required by auxiliaries)
 #    tense   past pres fut (time adverbials must match the verb's tense)
 #    aux     no | be | have | do (main verb vs. auxiliary)
-#    subcat  verb complement frame: intr np np_np pp np_pp
+#    subcat  verb complement frame: intr np np_np pp np_pp pp_pp vpto
 #    pcomp   prepositions the verb's PP complement can start with
 #    pf, pt  preposition form and PP type (loc dir time other of cmp)
 #    sem     semantic class of a noun, restricts PP type
 #    mot     motion verb (no location adjuncts)
 #    gap     np if the VP is missing its object (wh-questions, passive)
-#    hd      main | cop | aux | ex | coord: what heads the VP
+#    hd      main | cop | aux | ex | coord | inf: what heads the VP
 #            (adjuncts attach to main, copula and existential VPs only)
+#    ord     mod | perf | prog | pass | main: auxiliary order. An auxiliary only
+#            takes a VP further along modal < perfect < progressive < passive < main
+#            ("could have been read", but "*is having read", "*is being going")
 # =============================================================================
 
 %start ROOT
@@ -42,8 +45,8 @@
 @define V    = VB|VBZ|VBP|VBD|VBN|VBG
 @define VFIN = VBZ|VBP|VBD
 @define VH   = vform=?vf, tense=?tn, agr=?ag
-@define VA   = vform=?vf, tense=?tn, agr=?ag, gap=?g, mot=?mt, hd=?hd:main|cop|ex
-@define VAPP = vform=?vf, tense=?tn, agr=?ag, gap=?g, hd=?hd:main|cop|ex
+@define VA   = vform=?vf, tense=?tn, agr=?ag, gap=?g, mot=?mt, hd=?hd:main|cop|ex, ord=?o
+@define VAPP = vform=?vf, tense=?tn, agr=?ag, gap=?g, hd=?hd:main|cop|ex, ord=?o
 @define NOMF = agr=?ag, case=?c, sem=?s, num=?n, count=?k
 @define NF   = agr=?ag, case=?c, sem=?s, num=?n
 
@@ -71,8 +74,8 @@ S[type=imp] -> (UH) VB[aux=do] RB[rt=neg] VP[vform=base, tense=pres|fut, gap=no,
 # yes/no questions: subject-auxiliary inversion
 SQ[gap=?g, tense=?tn] -> MD[tense=?tn] NP[case=nom] VP[vform=base, tense=?tn, gap=?g]
 SQ[gap=?g, tense=?tn] -> @VFIN[aux=do, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] VP[vform=base, tense=?tn, gap=?g, hd=main]
-SQ[gap=?g, tense=?tn] -> @VFIN[aux=have, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] VP[vform=en, tense=?tn, gap=?g]
-SQ[gap=?g, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] VP[vform=ing|pass, tense=?tn, gap=?g]
+SQ[gap=?g, tense=?tn] -> @VFIN[aux=have, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] VP[vform=en, tense=?tn, gap=?g, ord=prog|pass|main]
+SQ[gap=?g, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] VP[vform=ing|pass, tense=?tn, gap=?g, ord=pass|main]
 SQ[gap=no, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] NP[case=nom|acc]
 SQ[gap=no, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] ADJP
 SQ[gap=no, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] PP[pt=loc|time|other]
@@ -90,47 +93,54 @@ WHNP[agr=?ag] -> WDT|WP$ NOM[agr=?ag]
 # -----------------------------------------------------------------------------
 # Verb phrases headed by a main verb: subcategorisation
 # -----------------------------------------------------------------------------
-VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=intr]
-VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np] NP[case=acc]
-VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_np] NP[case=acc] NP[case=acc]
-VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=pp, pcomp=?pf] PP[pf=?pf]
-VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_pp, pcomp=?pf] NP[case=acc] PP[pf=?pf]
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=intr]
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np] NP[case=acc]
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_np] NP[case=acc] NP[case=acc]
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=pp, pcomp=?pf] PP[pf=?pf]
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_pp, pcomp=?pf] NP[case=acc] PP[pf=?pf]
+# infinitival complement: "I want to go home" (VPto -> TO VP)
+VP[@VH, mot=?mt, gap=?g, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=vpto] VP[vform=inf, gap=?g]
+# source + goal PPs: "I flew from Istanbul to London"
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=pp_pp] PP[pf=from] PP[pf=to|into|toward|towards]
 # object gap (wh-questions "What did you buy?", passive "The book was read")
-VP[@VH, mot=?mt, gap=np, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np]
-VP[@VH, mot=?mt, gap=np, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_np] NP[case=acc]
-VP[@VH, mot=?mt, gap=np, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_pp, pcomp=?pf] PP[pf=?pf]
+VP[@VH, mot=?mt, gap=np, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np]
+VP[@VH, mot=?mt, gap=np, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_np] NP[case=acc]
+VP[@VH, mot=?mt, gap=np, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_pp, pcomp=?pf] PP[pf=?pf]
 
 # -----------------------------------------------------------------------------
 # Copula "be": NP, ADJP, PP or place adverb as predicate
 # -----------------------------------------------------------------------------
-VP[@VH, mot=no, gap=no, hd=cop] -> @V[@VH, aux=be] NP[case=nom|acc]
-VP[@VH, mot=no, gap=no, hd=cop] -> @V[@VH, aux=be] ADJP
-VP[@VH, mot=no, gap=no, hd=cop] -> @V[@VH, aux=be] PP[pt=loc|time|other]
-VP[@VH, mot=no, gap=no, hd=cop] -> @V[@VH, aux=be] ADVP[rt=place]
-VP[@VH, mot=no, gap=no, hd=cop] -> @VFIN[@VH, aux=be] RB[rt=neg] NP[case=nom|acc]
-VP[@VH, mot=no, gap=no, hd=cop] -> @VFIN[@VH, aux=be] RB[rt=neg] ADJP
-VP[@VH, mot=no, gap=no, hd=cop] -> @VFIN[@VH, aux=be] RB[rt=neg] PP[pt=loc|time|other]
+VP[@VH, mot=no, gap=no, hd=cop, ord=main] -> @V[@VH, aux=be] NP[case=nom|acc]
+VP[@VH, mot=no, gap=no, hd=cop, ord=main] -> @V[@VH, aux=be] ADJP
+VP[@VH, mot=no, gap=no, hd=cop, ord=main] -> @V[@VH, aux=be] PP[pt=loc|time|other]
+VP[@VH, mot=no, gap=no, hd=cop, ord=main] -> @V[@VH, aux=be] ADVP[rt=place]
+VP[@VH, mot=no, gap=no, hd=cop, ord=main] -> @VFIN[@VH, aux=be] RB[rt=neg] NP[case=nom|acc]
+VP[@VH, mot=no, gap=no, hd=cop, ord=main] -> @VFIN[@VH, aux=be] RB[rt=neg] ADJP
+VP[@VH, mot=no, gap=no, hd=cop, ord=main] -> @VFIN[@VH, aux=be] RB[rt=neg] PP[pt=loc|time|other]
 
 # existential "there": the verb agrees with the following NP
-VP[vform=fin, tense=?tn, agr=?ag, mot=no, gap=no, hd=ex] -> @VFIN[aux=be, tense=?tn, agr=?ag] (RB[rt=neg]) NP[agr=?ag]
+VP[vform=fin, tense=?tn, agr=?ag, mot=no, gap=no, hd=ex, ord=main] -> @VFIN[aux=be, tense=?tn, agr=?ag] (RB[rt=neg]) NP[agr=?ag]
 
 # VP coordination: conjuncts share form, tense and agreement
-VP[@VH, gap=no, hd=coord] -> VP[@VH, gap=no, hd=main|cop|aux] CC[ctype=and|or|but] VP[@VH, gap=no, hd=main|cop|aux]
+VP[@VH, gap=no, hd=coord, ord=main] -> VP[@VH, gap=no, hd=main|cop|aux] CC[ctype=and|or|but] VP[@VH, gap=no, hd=main|cop|aux]
 
 # -----------------------------------------------------------------------------
 # Auxiliaries. Each one fixes the form of the VP it takes:
-#   modal + base, do + base, have + past participle, be + -ing, be + passive.
+#   modal + base, do + base, have + past participle, be + -ing, be + passive,
+# and the order modal < perfect < progressive < passive (ord feature).
 # The tense of the auxiliary is passed down so that time adverbials inside the
 # lower VP are checked ("*I will help my father yesterday").
 # -----------------------------------------------------------------------------
-VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux] -> MD[tense=?tn] (RB[rt=neg]) VP[vform=base, tense=?tn, gap=?g]
-VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux] -> @VFIN[aux=do, tense=?tn, agr=?ag] (RB[rt=neg]) VP[vform=base, tense=?tn, gap=?g, hd=main]
-VP[@VH, gap=?g, hd=aux] -> @V[@VH, aux=have] VP[vform=en, tense=?tn, gap=?g]
-VP[@VH, gap=?g, hd=aux] -> @VFIN[@VH, aux=have] RB[rt=neg] VP[vform=en, tense=?tn, gap=?g]
-VP[@VH, gap=?g, hd=aux] -> @V[@VH, aux=be] VP[vform=ing, tense=?tn, gap=?g]
-VP[@VH, gap=?g, hd=aux] -> @VFIN[@VH, aux=be] RB[rt=neg] VP[vform=ing, tense=?tn, gap=?g]
-VP[@VH, gap=no, hd=aux] -> @V[@VH, aux=be] VP[vform=pass, tense=?tn]
-VP[@VH, gap=no, hd=aux] -> @VFIN[@VH, aux=be] RB[rt=neg] VP[vform=pass, tense=?tn]
+VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux, ord=mod] -> MD[tense=?tn] (RB[rt=neg]) VP[vform=base, tense=?tn, gap=?g]
+VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux, ord=main] -> @VFIN[aux=do, tense=?tn, agr=?ag] (RB[rt=neg]) VP[vform=base, tense=?tn, gap=?g, hd=main]
+VP[@VH, gap=?g, hd=aux, ord=perf] -> @V[@VH, aux=have] VP[vform=en, tense=?tn, gap=?g, ord=prog|pass|main]
+VP[@VH, gap=?g, hd=aux, ord=perf] -> @VFIN[@VH, aux=have] RB[rt=neg] VP[vform=en, tense=?tn, gap=?g, ord=prog|pass|main]
+VP[@VH, gap=?g, hd=aux, ord=prog] -> @V[@VH, aux=be] VP[vform=ing, tense=?tn, gap=?g, ord=pass|main]
+VP[@VH, gap=?g, hd=aux, ord=prog] -> @VFIN[@VH, aux=be] RB[rt=neg] VP[vform=ing, tense=?tn, gap=?g, ord=pass|main]
+VP[@VH, gap=no, hd=aux, ord=pass] -> @V[@VH, aux=be] VP[vform=pass, tense=?tn]
+VP[@VH, gap=no, hd=aux, ord=pass] -> @VFIN[@VH, aux=be] RB[rt=neg] VP[vform=pass, tense=?tn]
+# to-infinitive (tense is not shared with the matrix verb: "I wanted to go tomorrow")
+VP[vform=inf, gap=?g, hd=inf] -> TO VP[vform=base, gap=?g]
 # passive participle phrase = past participle VP with its object missing
 VP[vform=pass, tense=?tn, gap=no, hd=aux] -> VP[vform=en, tense=?tn, gap=np, hd=main]
 

@@ -48,3 +48,13 @@ There enjoy novels.
 I went to the market and buy apples.
 # --- imperatives cannot refer to the past
 Listen to the music yesterday.
+# --- auxiliary order (slide 41)
+I am having read the book.
+She is being going.
+Is he having read the book?
+I have will go.
+# --- infinitival complements
+I want go home.
+I enjoy to read.
+I want to went home.
+She decided the book.

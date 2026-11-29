@@ -49,7 +49,23 @@ I went to the market and bought apples.
 I cannot swim.
 She is taller than her sister.
 Mary has never visited London.
+# --- auxiliary chains (slide 41: modal < perfect < progressive < passive)
+He could have been a teacher.
+The book will be read.
+I have been reading.
+The book might have been read.
+The book is being read by the students.
+She will have been working.
+# --- infinitival complements (VPto) and source/goal PPs (slide 52)
+I want to go home.
+She needs to study for the exam.
+They decided to visit Istanbul next week.
+I flew from Istanbul to London.
+We walked from the school to the park.
+Can you help me with my homework?
+I read the first book.
 # --- imperatives
+Try to sleep.
 Open the window please.
 Please close the door.
 Don't be late.
@@ -68,3 +84,4 @@ How did you come here?
 Which book did you read?
 Does your brother play football?
 Can you help me?
+What do you want to buy?

@@ -40,7 +40,8 @@ the lexicon says otherwise.
 | 4 | Pronoun case | `case` | subject `NP[case=nom]`, object / prepositional object `NP[case=acc]` | \*Me bought a present. / \*I helped she. |
 | 5 | Tense vs. time adverbials | `tense` | adjuncts share the VP's tense: `VP[tense=?t] -> VP[tense=?t] NP-TMP[tense=?t]`; auxiliaries pass their tense down: `VP -> MD[tense=?t] VP[vform=base, tense=?t]` | \*I will help my father yesterday. / \*We have visited Istanbul yesterday. |
 | 6 | Verb form selected by auxiliaries | `vform`, `aux` | modal/do + `base`, have + `en`, be + `ing`, be + `pass` | \*I am go … / \*He has went … / \*Did you came …? |
-| 7 | Subcategorisation (complements) | `subcat` | one VP rule per frame: `intr`, `np`, `np_np`, `pp`, `np_pp` | \*I went the school. / \*I enjoy. / \*He put the book. |
+| 6b | Auxiliary order (modal < perfect < progressive < passive) | `ord` | each auxiliary VP records its position; e.g. progressive `VP[ord=prog] -> be VP[vform=ing, ord=pass\|main]` | \*I am having read the book. / \*She is being going. |
+| 7 | Subcategorisation (complements) | `subcat` | one VP rule per frame: `intr`, `np`, `np_np`, `pp`, `np_pp`, `pp_pp` (from…to…), `vpto` (to-infinitive) | \*I went the school. / \*I enjoy to read. / \*He put the book. |
 | 8 | Preposition selected by the verb | `pcomp`, `pf` | `VP -> V[subcat=pp, pcomp=?p] PP[pf=?p]` | \*She listens music. / \*I went at the school. |
 | 9 | Passive needs a missing object | `gap` | `VP[vform=pass] -> VP[vform=en, gap=np]` | \*I was read the book. |
 | 10 | Motion verbs vs. location PPs | `mot`, `pt`, `sem` | location PPs only modify `mot=no` VPs; a PP's type is `pt(preposition) ∩ sem(noun)` | \*I went in the school. |
@@ -75,6 +76,13 @@ allowed). The PP's type is the intersection, so *in the school* is `loc` and
 is `mot=yes`, so the only remaining analysis of *in the school* (a location adjunct)
 is blocked. *I went to school in the morning* is still fine, and so is *I walked in
 the park* (*walk* is not `mot=yes`).
+
+**Auxiliary order (6b).** Following the order on the course slides (modal – perfect –
+progressive – passive), every VP carries `ord`: `mod`, `perf`, `prog`, `pass`, or `main`
+for main-verb, copula, existential and coordinated VPs. An auxiliary accepts only a
+complement further along the chain: perfect takes `prog|pass|main`, progressive takes
+`pass|main`. *could have been read* and *is being read* parse, while *\*is having read*
+and *\*is being going* do not. Adjuncts keep the `ord` of the VP they modify.
 
 **Adjunct sites.** Adjuncts attach only to main-verb, copula or existential VPs
 (`hd=main|cop|ex`), not to auxiliary VPs. Each adjunct therefore has one attachment
