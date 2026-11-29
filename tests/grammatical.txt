@@ -1,0 +1,70 @@
+# Well-formed sentences: every line must be ACCEPTED.
+# --- examples from the project description
+I bought a present for my friend yesterday.
+I enjoy historical novels.
+I helped my mother with dinner yesterday.
+Epics tell about our national culture and history.
+Watermelon is the most beautiful fruit of summer.
+Will you attend the meeting tonight?
+We watched the moonlight under this tree every night.
+When did you come here lastly?
+The school was quite far from our village.
+Do not listen to loud music.
+# --- declaratives
+She reads a book every evening.
+They are watching a film in the cinema.
+The children played football in the park yesterday.
+My father has visited Istanbul.
+The book was read by the students.
+I gave my sister a present.
+He put the book on the table.
+We will travel to Ankara next week.
+My friends and I went to the beach.
+The old man walks slowly.
+I always drink tea in the morning.
+She is a very good teacher.
+These flowers are beautiful.
+The weather was cold yesterday.
+John and Mary are students.
+She does not like coffee.
+We were playing a game.
+I will have finished the book tomorrow.
+He has been reading a novel.
+The present is for my friend.
+I walked in the park.
+Yesterday I bought two books.
+The students did not answer the question.
+My mother cooked dinner for us.
+The cat is sleeping under the table.
+They live in a small village.
+The letter was written by my brother.
+I am happy today.
+We listened to the music together.
+She went to school in the morning.
+There is a book on the table.
+There are two cats in the garden.
+The man with the red car is my father.
+The new students in the classroom are quiet.
+I went to the market and bought apples.
+I cannot swim.
+She is taller than her sister.
+Mary has never visited London.
+# --- imperatives
+Open the window please.
+Please close the door.
+Don't be late.
+Listen to your teacher.
+Give me the book.
+# --- questions
+What did you buy for your mother?
+Who came to the party?
+Where are you going tonight?
+Are you happy?
+Is the museum near the station?
+Did she call her friend yesterday?
+Have you finished your homework?
+Why did they leave early?
+How did you come here?
+Which book did you read?
+Does your brother play football?
+Can you help me?

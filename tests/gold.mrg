@@ -1,0 +1,130 @@
+# Gold-standard trees (hand-annotated) for PARSEVAL evaluation.
+# Labels follow grammar/grammar.fcfg (Penn Treebank tags and phrase labels, plus
+# NOM for the nominal/N-bar level). Trees are separated by blank lines.
+
+# 1
+(ROOT (S (NP (PRP I))
+         (VP (VP (VP (VBD bought) (NP (DT a) (NOM (NN present))))
+                 (PP (IN for) (NP (PRP$ my) (NOM (NN friend)))))
+             (NP-TMP (NN yesterday))))
+      (. .))
+
+# 2
+(ROOT (S (NP (PRP I))
+         (VP (VBP enjoy) (NP (NOM (ADJP (JJ historical)) (NOM (NNS novels))))))
+      (. .))
+
+# 3
+(ROOT (S (NP (PRP I))
+         (VP (VP (VP (VBD helped) (NP (PRP$ my) (NOM (NN mother))))
+                 (PP (IN with) (NP (NOM (NN dinner)))))
+             (NP-TMP (NN yesterday))))
+      (. .))
+
+# 4
+(ROOT (S (NP (NOM (NNS Epics)))
+         (VP (VBP tell)
+             (PP (IN about)
+                 (NP (PRP$ our)
+                     (NOM (ADJP (JJ national))
+                          (NOM (NOM (NN culture)) (CC and) (NOM (NN history))))))))
+      (. .))
+
+# 5
+(ROOT (S (NP (NOM (NN Watermelon)))
+         (VP (VBZ is)
+             (NP (DT the)
+                 (NOM (ADJP (RBS most) (JJ beautiful))
+                      (NOM (NOM (NN fruit)) (PP (IN of) (NP (NOM (NN summer)))))))))
+      (. .))
+
+# 6
+(ROOT (SQ (MD Will) (NP (PRP you))
+          (VP (VP (VB attend) (NP (DT the) (NOM (NN meeting))))
+              (NP-TMP (NN tonight))))
+      (. ?))
+
+# 7
+(ROOT (S (NP (PRP We))
+         (VP (VP (VP (VBD watched) (NP (DT the) (NOM (NN moonlight))))
+                 (PP (IN under) (NP (DT this) (NOM (NN tree)))))
+             (NP-TMP (DT every) (NN night))))
+      (. .))
+
+# 8
+(ROOT (SBARQ (WHADVP (WRB When))
+             (SQ (VBD did) (NP (PRP you))
+                 (VP (VP (VP (VB come)) (ADVP (RB here))) (ADVP (RB lastly)))))
+      (. ?))
+
+# 9
+(ROOT (S (NP (DT The) (NOM (NN school)))
+         (VP (VBD was)
+             (ADJP (RB quite)
+                   (ADJP (JJ far) (PP (IN from) (NP (PRP$ our) (NOM (NN village))))))))
+      (. .))
+
+# 10
+(ROOT (S (VB Do) (RB not)
+         (VP (VB listen) (PP (TO to) (NP (NOM (ADJP (JJ loud)) (NOM (NN music)))))))
+      (. .))
+
+# 11
+(ROOT (S (NP (PRP They))
+         (VP (VBP are)
+             (VP (VP (VBG watching) (NP (DT a) (NOM (NN film))))
+                 (PP (IN in) (NP (DT the) (NOM (NN cinema)))))))
+      (. .))
+
+# 12
+(ROOT (S (NP (DT The) (NOM (NNS children)))
+         (VP (VP (VP (VBD played) (NP (NOM (NN football))))
+                 (PP (IN in) (NP (DT the) (NOM (NN park)))))
+             (NP-TMP (NN yesterday))))
+      (. .))
+
+# 13
+(ROOT (S (NP (DT The) (NOM (NN book)))
+         (VP (VBD was)
+             (VP (VP (VP (VBN read)) (PP (IN by) (NP (DT the) (NOM (NNS students))))))))
+      (. .))
+
+# 14
+(ROOT (SBARQ (WHNP (WP What))
+             (SQ (VBD did) (NP (PRP you))
+                 (VP (VP (VB buy)) (PP (IN for) (NP (PRP$ your) (NOM (NN mother)))))))
+      (. ?))
+
+# 15
+(ROOT (S (NP (NP (PRP$ My) (NOM (NNS friends))) (CC and) (NP (PRP I)))
+         (VP (VBD went) (PP (TO to) (NP (DT the) (NOM (NN beach))))))
+      (. .))
+
+# 16
+(ROOT (S (NP (PRP I))
+         (VP (VBD gave) (NP (PRP$ my) (NOM (NN sister))) (NP (DT a) (NOM (NN present)))))
+      (. .))
+
+# 17
+(ROOT (S (NP (PRP She))
+         (VP (VBZ is)
+             (NP (DT a) (NOM (ADJP (RB very) (ADJP (JJ good))) (NOM (NN teacher))))))
+      (. .))
+
+# 18
+(ROOT (S (NP (PRP I))
+         (VP (ADVP (RB always))
+             (VP (VP (VBP drink) (NP (NOM (NN tea))))
+                 (PP (IN in) (NP (DT the) (NOM (NN morning)))))))
+      (. .))
+
+# 19
+(ROOT (SBARQ (WHADVP (WRB Where))
+             (SQ (VBP are) (NP (PRP you))
+                 (VP (VP (VBG going)) (NP-TMP (NN tonight)))))
+      (. ?))
+
+# 20
+(ROOT (S (NP-TMP (NN Yesterday))
+         (S (NP (PRP I)) (VP (VBD bought) (NP (CD two) (NOM (NNS books))))))
+      (. .))

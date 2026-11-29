@@ -1,0 +1,50 @@
+# Ill-formed sentences: every line must be REJECTED.
+# --- examples from the project description
+I buys a gift for my friend.
+I read a historical novels.
+I will help my father yesterday.
+I went the school.
+I was read the book.
+I went in the school.
+# --- subject-verb agreement (person / number)
+He go to school every day.
+They goes to the market.
+The children plays in the garden.
+They was happy.
+I is a student.
+The students is in the classroom.
+# --- determiner-noun agreement (number / count-mass)
+She read a books.
+These book is interesting.
+A music is loud.
+I bought present.
+# --- case
+Me bought a present.
+I helped she.
+# --- subcategorisation / complement selection
+I enjoy.
+She listens music.
+He put the book.
+She sleeps the bed.
+I went at the school.
+# --- verb form selected by auxiliaries
+I am go to school.
+He has went to the market.
+Did you came here?
+Will you attended the meeting?
+She will goes home.
+Do not listens to music.
+Does she enjoys novels?
+# --- tense vs. time adverbials
+We watched the moonlight tomorrow.
+Yesterday I will go to Ankara.
+We have visited Istanbul yesterday.
+She goes to school yesterday.
+# --- existential "there": verb agrees with the following NP
+There is books on the table.
+There are a book on the table.
+There enjoy novels.
+# --- coordination: conjuncts must agree in tense/form
+I went to the market and buy apples.
+# --- imperatives cannot refer to the past
+Listen to the music yesterday.
