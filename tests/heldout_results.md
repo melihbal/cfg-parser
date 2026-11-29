@@ -54,3 +54,51 @@ which the grammar does not model.
 
 **This set has now been used for development, so run 2 is no longer a held-out score.**
 Use a fresh set for the final evaluation.
+
+---
+
+# Held-out set 2 (`heldout2_*.txt`)
+
+A second, fresh set from the same prompt, scored before any change.
+
+## Run 1: baseline (commit b7bd73d)
+
+| Set | Total | Out-of-vocabulary | In-vocabulary correct |
+|---|---|---|---|
+| grammatical | 60 | 24 | 30 / 36 = 83.3% (30 / 34 = 88.2% without the 2 sentences that contain sub-clauses) |
+| ungrammatical | 50 | 7 | 42 / 43 = 97.7% |
+| overall | 110 | 31 | 72 / 79 = 91.1% |
+
+Notes: *milks* and *advices* are rejected by the lexicon because the analyser has no plural
+for these mass nouns; this is counted as a correct rejection. "Her mother was preparing dinner
+when I arrived." and "Close the door before you leave." contain sub-clauses, which are out of
+scope for the project, so rejecting them is the intended behaviour.
+
+Errors (in-vocabulary, in-scope):
+- wrongly rejected: "My sister has never visited Europe before." (*before* not an adverb),
+  "Carry these boxes into the kitchen." (no object + direction frame for *carry*),
+  "Is the restaurant open on Sunday?" (*open* only a verb), "How often does your brother
+  visit the museum?" (no *how* + adverb)
+- wrongly accepted: "*She does not never visit the museum." (double negation)
+
+## Changes made after run 1
+- double negation blocked: *never* marks its VP `neg=yes`, and *not* cannot combine with it
+- *before*, *ever*, *yet*, *overnight* added as adverbs (*yet*/*before* compatible with the perfect)
+- *carry* gets "carry X into/to Y"; *open* added as an adjective; *how often / how quickly* (WHADVP)
+- object + adjective frame `np_adjp` (*keep the room clean*) and adjective coordination (*clean and quiet*)
+- missing vocabulary added (event, field, heavy, display, painting, get, final, publish, serve,
+  grandfather, grandmother, language, keep, name, dish, choose, camera, light, competition,
+  invite, wall, ring, smell, useful, singer, midnight)
+
+## Run 2: after the changes above
+
+| Set | Total | Out-of-vocabulary | In-vocabulary correct |
+|---|---|---|---|
+| grammatical | 60 | 2 (*1995*, *Turn*) | 55 / 58 = 94.8% |
+| ungrammatical | 50 | 3 (*deliciously*, *informations*, *furnitures*) | 47 / 47 = 100% (incl. *milks*, *advices*) |
+
+Remaining grammatical failures: the two sub-clause sentences (out of scope by design) and
+"Choose either the red book or the blue one." (correlative *either … or* and pronominal *one*
+are not covered). Particle verbs (*turn off*, Penn tag RP) and years (*1995*) are also not covered.
+
+**Set 2 has now also been used for development.**

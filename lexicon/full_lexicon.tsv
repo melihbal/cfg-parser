@@ -125,6 +125,7 @@ bed	NN	bed	bed	agr=3sg, case=acc|nom, count=count|mass, init=c, num=sg, sem=cmp|
 beds	NNS	bed	bed+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 been	VBN	be	be+en	aux=be, mot=no, pcomp=none, subcat=none, vform=en
 before	IN	before	before	pf=before, pt=loc|time
+before	RB	before	before	init=c, rt=time, tense=past|perf
 began	VBD	begin	begin+ed	aux=no, mot=no, pcomp=none, subcat=intr|np|vpto, tense=past, vform=fin
 begin	VB	begin	begin	aux=no, mot=no, pcomp=none, subcat=intr|np|vpto, vform=base
 begin	VBP	begin	begin	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=intr|np|vpto, tense=pres, vform=fin
@@ -207,16 +208,18 @@ called	VBN	call	call+en	aux=no, mot=no, pcomp=none, subcat=np, vform=en
 calling	VBG	call	call+ing	aux=no, mot=no, pcomp=none, subcat=np, vform=ing
 calls	VBZ	call	call+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
 came	VBD	come	come+ed	aux=no, mot=yes, pcomp=from|into|to|toward|towards, subcat=intr|pp|pp_pp, tense=past, vform=fin
+camera	NN	camera	camera	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+cameras	NNS	camera	camera+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 can	MD	can	can	tense=fut|pres
 car	NN	car	car	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 careful	JJ	careful	careful	init=c, quant=no, tmp=no
 carefully	RB	carefully	carefully	init=c, rt=manner
-carried	VBD	carry	carry+ed	aux=no, mot=no, pcomp=none, subcat=np, tense=past, vform=fin
-carried	VBN	carry	carry+en	aux=no, mot=no, pcomp=none, subcat=np, vform=en
-carries	VBZ	carry	carry+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
-carry	VB	carry	carry	aux=no, mot=no, pcomp=none, subcat=np, vform=base
-carry	VBP	carry	carry	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
-carrying	VBG	carry	carry+ing	aux=no, mot=no, pcomp=none, subcat=np, vform=ing
+carried	VBD	carry	carry+ed	aux=no, mot=no, pcomp=into|onto|to, subcat=np|np_pp, tense=past, vform=fin
+carried	VBN	carry	carry+en	aux=no, mot=no, pcomp=into|onto|to, subcat=np|np_pp, vform=en
+carries	VBZ	carry	carry+s	agr=3sg, aux=no, mot=no, pcomp=into|onto|to, subcat=np|np_pp, tense=pres, vform=fin
+carry	VB	carry	carry	aux=no, mot=no, pcomp=into|onto|to, subcat=np|np_pp, vform=base
+carry	VBP	carry	carry	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=into|onto|to, subcat=np|np_pp, tense=pres, vform=fin
+carrying	VBG	carry	carry+ing	aux=no, mot=no, pcomp=into|onto|to, subcat=np|np_pp, vform=ing
 cars	NNS	car	car+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 cat	NN	cat	cat	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 catch	VB	catch	catch	aux=no, mot=no, pcomp=none, subcat=np, vform=base
@@ -236,6 +239,12 @@ chair	NN	chair	chair	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp
 chairs	NNS	chair	chair+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 child	NN	child	child	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 children	NNS	child	child+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
+choose	VB	choose	choose	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=base
+choose	VBP	choose	choose	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
+chooses	VBZ	choose	choose+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
+choosing	VBG	choose	choose+ing	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=ing
+chose	VBD	choose	choose+ed	aux=no, mot=no, pcomp=none, subcat=intr|np, tense=past, vform=fin
+chosen	VBN	choose	choose+en	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=en
 church	NN	church	church	agr=3sg, case=acc|nom, count=count|mass, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 churches	NNS	church	church+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 cinema	NN	cinema	cinema	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
@@ -273,6 +282,8 @@ come	VBN	come	come+en	aux=no, mot=yes, pcomp=from|into|to|toward|towards, subcat
 come	VBP	come	come	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=yes, pcomp=from|into|to|toward|towards, subcat=intr|pp|pp_pp, tense=pres, vform=fin
 comes	VBZ	come	come+s	agr=3sg, aux=no, mot=yes, pcomp=from|into|to|toward|towards, subcat=intr|pp|pp_pp, tense=pres, vform=fin
 coming	VBG	come	come+ing	aux=no, mot=yes, pcomp=from|into|to|toward|towards, subcat=intr|pp|pp_pp, vform=ing
+competition	NN	competition	competition	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other|time, tmpn=no
+competitions	NNS	competition	competition+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other|time, tmpn=no
 computer	NN	computer	computer	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 computers	NNS	computer	computer+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 concert	NN	concert	concert	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other|time, tmpn=no
@@ -343,6 +354,14 @@ discussed	VBD	discuss	discuss+ed	aux=no, mot=no, pcomp=none, subcat=np, tense=pa
 discussed	VBN	discuss	discuss+en	aux=no, mot=no, pcomp=none, subcat=np, vform=en
 discusses	VBZ	discuss	discuss+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
 discussing	VBG	discuss	discuss+ing	aux=no, mot=no, pcomp=none, subcat=np, vform=ing
+dish	NN	dish	dish	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+dishes	NNS	dish	dish+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
+display	VB	display	display	aux=no, mot=no, pcomp=none, subcat=np, vform=base
+display	VBP	display	display	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
+displayed	VBD	display	display+ed	aux=no, mot=no, pcomp=none, subcat=np, tense=past, vform=fin
+displayed	VBN	display	display+en	aux=no, mot=no, pcomp=none, subcat=np, vform=en
+displaying	VBG	display	display+ing	aux=no, mot=no, pcomp=none, subcat=np, vform=ing
+displays	VBZ	display	display+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
 do	VB	do	do	aux=do, mot=no, pcomp=none, subcat=none, vform=base
 do	VB	do	do	aux=no, mot=no, pcomp=none, subcat=np, vform=base
 do	VBP	do	do	agr=1pl|1sg|2pl|2sg|3pl, aux=do, mot=no, pcomp=none, subcat=none, tense=pres, vform=fin
@@ -412,6 +431,9 @@ epics	NNS	epic	epic+s	agr=3pl, case=acc|nom, count=count, init=v, num=pl, sem=cm
 Europe	NNP	Europe	Europe	agr=3sg, case=acc|nom, num=sg, sem=cmp|dir|loc|of|other
 evening	NN	evening	evening	agr=3sg, case=acc|nom, count=count, init=v, num=sg, sem=cmp|of|other|time, tmpn=no
 evenings	NNS	evening	evening+s	agr=3pl, case=acc|nom, count=count, init=v, num=pl, sem=cmp|of|other|time, tmpn=no
+event	NN	event	event	agr=3sg, case=acc|nom, count=count, init=v, num=sg, sem=cmp|dir|loc|of|other|time, tmpn=no
+events	NNS	event	event+s	agr=3pl, case=acc|nom, count=count, init=v, num=pl, sem=cmp|dir|loc|of|other|time, tmpn=no
+ever	RB	ever	ever	init=v, rt=asp
 every	DT	every	every	count=count, num=sg, tmp=yes
 everywhere	RB	everywhere	everywhere	init=v, rt=place
 exam	NN	exam	exam	agr=3sg, case=acc|nom, count=count, init=v, num=sg, sem=cmp|dir|loc|of|other|time, tmpn=no
@@ -457,10 +479,13 @@ fell	VBD	fall	fall+ed	aux=no, mot=no, pcomp=none, subcat=intr, tense=past, vform
 festival	NN	festival	festival	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other|time, tmpn=no
 festivals	NNS	festival	festival+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other|time, tmpn=no
 few	JJ	few	few	count=count, init=c, num=pl, quant=yes, tmp=no
+field	NN	field	field	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+fields	NNS	field	field+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 fifth	JJ	fifth	fifth	init=c, quant=no, tmp=no
 fifty	CD	fifty	fifty	init=c, num=pl
 film	NN	film	film	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 films	NNS	film	film+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
+final	JJ	final	final	init=c, quant=no, tmp=no
 finally	RB	finally	finally	init=c, rt=seq
 find	VB	find	find	aux=no, mot=no, pcomp=none, subcat=np, vform=base
 find	VBP	find	find	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
@@ -515,6 +540,10 @@ games	NNS	game	game+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cm
 garden	NN	garden	garden	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 gardens	NNS	garden	garden+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 gave	VBD	give	give+ed	aux=no, mot=no, pcomp=to, subcat=np|np_np|np_pp, tense=past, vform=fin
+get	VB	get	get	aux=no, mot=no, pcomp=none, subcat=adjp|np, vform=base
+get	VBP	get	get	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=adjp|np, tense=pres, vform=fin
+gets	VBZ	get	get+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=adjp|np, tense=pres, vform=fin
+getting	VBG	get	get+ing	aux=no, mot=no, pcomp=none, subcat=adjp|np, vform=ing
 gift	NN	gift	gift	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 gifts	NNS	gift	gift+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 girl	NN	girl	girl	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
@@ -532,6 +561,12 @@ goes	VBZ	go	go+s	agr=3sg, aux=no, mot=yes, pcomp=into|to|toward|towards, subcat=
 going	VBG	go	go+ing	aux=no, mot=yes, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, vform=ing
 gone	VBN	go	go+en	aux=no, mot=yes, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, vform=en
 good	JJ	good	good	init=c, quant=no, tmp=no
+got	VBD	get	get+ed	aux=no, mot=no, pcomp=none, subcat=adjp|np, tense=past, vform=fin
+gotten	VBN	get	get+en	aux=no, mot=no, pcomp=none, subcat=adjp|np, vform=en
+grandfather	NN	grandfather	grandfather	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+grandfathers	NNS	grandfather	grandfather+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
+grandmother	NN	grandmother	grandmother	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+grandmothers	NNS	grandmother	grandmother+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 green	JJ	green	green	init=c, quant=no, tmp=no
 grew	VBD	grow	grow+ed	aux=no, mot=no, pcomp=none, subcat=intr|np, tense=past, vform=fin
 grow	VB	grow	grow	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=base
@@ -576,6 +611,9 @@ have	VBP	have	have	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=n
 having	VBG	have	have+ing	aux=have, mot=no, pcomp=none, subcat=none, vform=ing
 having	VBG	have	have+ing	aux=no, mot=no, pcomp=none, subcat=np, vform=ing
 he	PRP	he	he	agr=3sg, case=nom, sem=cmp|dir|loc|of|other
+heavier	JJR	heavy	heavy+er	init=c
+heaviest	JJS	heavy	heavy+est	init=c
+heavy	JJ	heavy	heavy	init=c, quant=no, tmp=no
 help	VB	help	help	aux=no, mot=no, pcomp=with, subcat=intr|np|np_pp, vform=base
 help	VBP	help	help	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=with, subcat=intr|np|np_pp, tense=pres, vform=fin
 helped	VBD	help	help+ed	aux=no, mot=no, pcomp=with, subcat=intr|np|np_pp, tense=past, vform=fin
@@ -633,6 +671,12 @@ inside	IN	inside	inside	pf=inside, pt=loc
 inside	RB	inside	inside	init=v, rt=place
 interesting	JJ	interesting	interesting	init=v, quant=no, tmp=no
 into	IN	into	into	pf=into, pt=dir
+invite	VB	invite	invite	aux=no, mot=no, pcomp=to, subcat=np|np_pp, vform=base
+invite	VBP	invite	invite	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=to, subcat=np|np_pp, tense=pres, vform=fin
+invited	VBD	invite	invite+ed	aux=no, mot=no, pcomp=to, subcat=np|np_pp, tense=past, vform=fin
+invited	VBN	invite	invite+en	aux=no, mot=no, pcomp=to, subcat=np|np_pp, vform=en
+invites	VBZ	invite	invite+s	agr=3sg, aux=no, mot=no, pcomp=to, subcat=np|np_pp, tense=pres, vform=fin
+inviting	VBG	invite	invite+ing	aux=no, mot=no, pcomp=to, subcat=np|np_pp, vform=ing
 is	VBZ	be	be+s	agr=3sg, aux=be, mot=no, pcomp=none, subcat=none, tense=pres, vform=fin
 island	NN	island	island	agr=3sg, case=acc|nom, count=count, init=v, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 islands	NNS	island	island+s	agr=3pl, case=acc|nom, count=count, init=v, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
@@ -648,6 +692,12 @@ John	NNP	John	John	agr=3sg, case=acc|nom, num=sg, sem=cmp|dir|loc|of|other
 joke	NN	joke	joke	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 jokes	NNS	joke	joke+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 June	NNP	June	June	agr=3sg, case=acc|nom, num=sg, sem=cmp|of|other|time
+keep	VB	keep	keep	aux=no, mot=no, pcomp=none, subcat=np|np_adjp, vform=base
+keep	VBP	keep	keep	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=np|np_adjp, tense=pres, vform=fin
+keeping	VBG	keep	keep+ing	aux=no, mot=no, pcomp=none, subcat=np|np_adjp, vform=ing
+keeps	VBZ	keep	keep+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=np|np_adjp, tense=pres, vform=fin
+kept	VBD	keep	keep+ed	aux=no, mot=no, pcomp=none, subcat=np|np_adjp, tense=past, vform=fin
+kept	VBN	keep	keep+en	aux=no, mot=no, pcomp=none, subcat=np|np_adjp, vform=en
 key	NN	key	key	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 keys	NNS	key	key+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 kind	JJ	kind	kind	init=c, quant=no, tmp=no
@@ -665,6 +715,8 @@ known	VBN	know	know+en	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=en
 knows	VBZ	know	know+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
 lake	NN	lake	lake	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 lakes	NNS	lake	lake+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
+language	NN	language	language	agr=3sg, case=acc|nom, count=count|mass, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+languages	NNS	language	language+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 large	JJ	large	large	init=c, quant=no, tmp=no
 larger	JJR	large	large+er	init=c
 largest	JJS	large	large+est	init=c
@@ -708,6 +760,8 @@ letters	NNS	letter	letter+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, 
 letting	VBG	let	let+ing	aux=no, mot=no, pcomp=none, subcat=np_vp, vform=ing
 libraries	NNS	library	library+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 library	NN	library	library	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+light	NN	light	light	agr=3sg, case=acc|nom, count=count|mass, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+lights	NNS	light	light+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 like	IN	like	like	pf=like, pt=other
 like	VB	like	like	aux=no, mot=no, pcomp=none, subcat=np|vpto, vform=base
 like	VBP	like	like	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=np|vpto, tense=pres, vform=fin
@@ -785,6 +839,8 @@ Mehmet	NNP	Mehmet	Mehmet	agr=3sg, case=acc|nom, num=sg, sem=cmp|dir|loc|of|other
 men	NNS	man	man+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 met	VBD	meet	meet+ed	aux=no, mot=no, pcomp=none, subcat=intr|np, tense=past, vform=fin
 met	VBN	meet	meet+en	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=en
+midnight	NN	midnight	midnight	agr=3sg, case=acc|nom, count=count|mass, init=c, num=sg, sem=cmp|of|other|time, tmpn=no
+midnights	NNS	midnight	midnight+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|of|other|time, tmpn=no
 might	MD	might	might	tense=fut|pres
 milk	NN	milk	milk	agr=3sg, case=acc|nom, count=mass, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 mine	PRP	mine	mine	agr=3pl|3sg, case=acc|nom, sem=cmp|dir|loc|of|other
@@ -826,6 +882,8 @@ must	MD	must	must	tense=fut|pres
 my	PRP$	my	my	
 myself	PRP	myself	myself	agr=1sg, case=acc, sem=cmp|dir|loc|of|other
 n't	RB	not	not	init=c, rt=neg
+name	NN	name	name	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+names	NNS	name	name+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 national	JJ	national	national	init=c, quant=no, tmp=no
 nature	NN	nature	nature	agr=3sg, case=acc|nom, count=mass, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 near	IN	near	near	pf=near, pt=loc
@@ -843,7 +901,7 @@ neighbors	NNS	neighbor	neighbor+s	agr=3pl, case=acc|nom, count=count, init=c, nu
 neighbour	NN	neighbour	neighbour	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 neighbours	NNS	neighbour	neighbour+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 neither	DT	neither	neither	count=count, num=sg, tmp=no
-never	RB	never	never	init=c, rt=freq
+never	RB	never	never	init=c, neg=yes, rt=freq
 new	JJ	new	new	init=c, quant=no, tmp=no
 newer	JJR	new	new+er	init=c
 newest	JJS	new	new+est	init=c
@@ -875,6 +933,7 @@ oldest	JJS	old	old+est	init=v
 on	IN	on	on	pf=on, pt=loc|other|time
 one	CD	one	one	init=c, num=sg
 onto	IN	onto	onto	pf=onto, pt=dir
+open	JJ	open	open	init=v, quant=no, tmp=no
 open	VB	open	open	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=base
 open	VBP	open	open	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
 opened	VBD	open	open+ed	aux=no, mot=no, pcomp=none, subcat=intr|np, tense=past, vform=fin
@@ -892,11 +951,14 @@ out	IN	out	out	pf=out, pt=dir
 outside	IN	outside	outside	pf=outside, pt=loc
 outside	RB	outside	outside	init=v, rt=place
 over	IN	over	over	pf=over, pt=dir|loc
+overnight	RB	overnight	overnight	init=v, rt=time
 paint	VB	paint	paint	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=base
 paint	VBP	paint	paint	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
 painted	VBD	paint	paint+ed	aux=no, mot=no, pcomp=none, subcat=intr|np, tense=past, vform=fin
 painted	VBN	paint	paint+en	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=en
+painting	NN	painting	painting	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 painting	VBG	paint	paint+ing	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=ing
+paintings	NNS	painting	painting+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 paints	VBZ	paint	paint+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
 paper	NN	paper	paper	agr=3sg, case=acc|nom, count=count|mass, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 papers	NNS	paper	paper+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
@@ -968,6 +1030,12 @@ protected	VBN	protect	protect+en	aux=no, mot=no, pcomp=none, subcat=np, vform=en
 protecting	VBG	protect	protect+ing	aux=no, mot=no, pcomp=none, subcat=np, vform=ing
 protects	VBZ	protect	protect+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
 proud	JJ	proud	proud	init=c, quant=no, tmp=no
+publish	VB	publish	publish	aux=no, mot=no, pcomp=none, subcat=np, vform=base
+publish	VBP	publish	publish	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
+published	VBD	publish	publish+ed	aux=no, mot=no, pcomp=none, subcat=np, tense=past, vform=fin
+published	VBN	publish	publish+en	aux=no, mot=no, pcomp=none, subcat=np, vform=en
+publishes	VBZ	publish	publish+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=np, tense=pres, vform=fin
+publishing	VBG	publish	publish+ing	aux=no, mot=no, pcomp=none, subcat=np, vform=ing
 put	VB	put	put	aux=no, mot=no, pcomp=in|into|on|under, subcat=np_pp, vform=base
 put	VBD	put	put+ed	aux=no, mot=no, pcomp=in|into|on|under, subcat=np_pp, tense=past, vform=fin
 put	VBN	put	put+en	aux=no, mot=no, pcomp=in|into|on|under, subcat=np_pp, vform=en
@@ -993,6 +1061,7 @@ raining	VBG	rain	rain+ing	aux=no, mot=no, pcomp=none, subcat=intr, vform=ing
 rains	NNS	rain	rain+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 rains	VBZ	rain	rain+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=intr, tense=pres, vform=fin
 ran	VBD	run	run+ed	aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, tense=past, vform=fin
+rang	VBD	ring	ring+ed	aux=no, mot=no, pcomp=none, subcat=intr|np, tense=past, vform=fin
 rarely	RB	rarely	rarely	init=c, rt=freq
 rather	RB	rather	rather	init=c, rt=deg
 reach	VB	reach	reach	aux=no, mot=no, pcomp=none, subcat=np, vform=base
@@ -1028,6 +1097,10 @@ returns	VBZ	return	return+s	agr=3sg, aux=no, mot=yes, pcomp=from|to, subcat=intr
 rich	JJ	rich	rich	init=c, quant=no, tmp=no
 richer	JJR	rich	rich+er	init=c
 richest	JJS	rich	rich+est	init=c
+ring	VB	ring	ring	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=base
+ring	VBP	ring	ring	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
+ringing	VBG	ring	ring+ing	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=ing
+rings	VBZ	ring	ring+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
 river	NN	river	river	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
 rivers	NNS	river	river+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 road	NN	road	road	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
@@ -1037,6 +1110,7 @@ rooms	NNS	room	room+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cm
 run	VB	run	run	aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, vform=base
 run	VBN	run	run+en	aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, vform=en
 run	VBP	run	run	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, tense=pres, vform=fin
+rung	VBN	ring	ring+en	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=en
 running	VBG	run	run+ing	aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, vform=ing
 runs	VBZ	run	run+s	agr=3sg, aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, tense=pres, vform=fin
 sad	JJ	sad	sad	init=c, quant=no, tmp=no
@@ -1079,6 +1153,12 @@ sending	VBG	send	send+ing	aux=no, mot=no, pcomp=to, subcat=np|np_np|np_pp, vform
 sends	VBZ	send	send+s	agr=3sg, aux=no, mot=no, pcomp=to, subcat=np|np_np|np_pp, tense=pres, vform=fin
 sent	VBD	send	send+ed	aux=no, mot=no, pcomp=to, subcat=np|np_np|np_pp, tense=past, vform=fin
 sent	VBN	send	send+en	aux=no, mot=no, pcomp=to, subcat=np|np_np|np_pp, vform=en
+serve	VB	serve	serve	aux=no, mot=no, pcomp=none, subcat=intr|np|np_np, vform=base
+serve	VBP	serve	serve	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=intr|np|np_np, tense=pres, vform=fin
+served	VBD	serve	serve+ed	aux=no, mot=no, pcomp=none, subcat=intr|np|np_np, tense=past, vform=fin
+served	VBN	serve	serve+en	aux=no, mot=no, pcomp=none, subcat=intr|np|np_np, vform=en
+serves	VBZ	serve	serve+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=intr|np|np_np, tense=pres, vform=fin
+serving	VBG	serve	serve+ing	aux=no, mot=no, pcomp=none, subcat=intr|np|np_np, vform=ing
 seven	CD	seven	seven	init=c, num=pl
 several	JJ	several	several	count=count, init=c, num=pl, quant=yes, tmp=no
 shall	MD	shall	shall	tense=fut
@@ -1105,6 +1185,8 @@ silently	RB	silently	silently	init=c, rt=manner
 since	IN	since	since	pf=since, pt=time
 sing	VB	sing	sing	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=base
 sing	VBP	sing	sing	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
+singer	NN	singer	singer	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+singers	NNS	singer	singer+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 singing	VBG	sing	sing+ing	aux=no, mot=no, pcomp=none, subcat=intr|np, vform=ing
 sings	VBZ	sing	sing+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=intr|np, tense=pres, vform=fin
 sister	NN	sister	sister	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
@@ -1129,6 +1211,12 @@ slowly	RB	slowly	slowly	init=c, rt=manner
 small	JJ	small	small	init=c, quant=no, tmp=no
 smaller	JJR	small	small+er	init=c
 smallest	JJS	small	small+est	init=c
+smell	VB	smell	smell	aux=no, mot=no, pcomp=none, subcat=adjp|intr|np, vform=base
+smell	VBP	smell	smell	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=adjp|intr|np, tense=pres, vform=fin
+smelled	VBD	smell	smell+ed	aux=no, mot=no, pcomp=none, subcat=adjp|intr|np, tense=past, vform=fin
+smelled	VBN	smell	smell+en	aux=no, mot=no, pcomp=none, subcat=adjp|intr|np, vform=en
+smelling	VBG	smell	smell+ing	aux=no, mot=no, pcomp=none, subcat=adjp|intr|np, vform=ing
+smells	VBZ	smell	smell+s	agr=3sg, aux=no, mot=no, pcomp=none, subcat=adjp|intr|np, tense=pres, vform=fin
 smile	VB	smile	smile	aux=no, mot=no, pcomp=none, subcat=intr, vform=base
 smile	VBP	smile	smile	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=intr, tense=pres, vform=fin
 smiled	VBD	smile	smile+ed	aux=no, mot=no, pcomp=none, subcat=intr, tense=past, vform=fin
@@ -1328,6 +1416,7 @@ until	IN	until	until	pf=until, pt=time
 up	IN	up	up	pf=up, pt=dir|loc
 upon	IN	upon	upon	pf=upon, pt=loc|other
 us	PRP	us	us	agr=1pl, case=acc, sem=cmp|dir|loc|of|other
+useful	JJ	useful	useful	init=c, quant=no, tmp=no
 usually	RB	usually	usually	init=c, rt=freq
 very	RB	very	very	init=c, rt=deg
 village	NN	village	village	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
@@ -1350,6 +1439,8 @@ walked	VBD	walk	walk+ed	aux=no, mot=no, pcomp=into|to|toward|towards, subcat=int
 walked	VBN	walk	walk+en	aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, vform=en
 walking	VBG	walk	walk+ing	aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, vform=ing
 walks	VBZ	walk	walk+s	agr=3sg, aux=no, mot=no, pcomp=into|to|toward|towards, subcat=intr|pp|pp_pp, tense=pres, vform=fin
+wall	NN	wall	wall	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|dir|loc|of|other, tmpn=no
+walls	NNS	wall	wall+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cmp|dir|loc|of|other, tmpn=no
 want	VB	want	want	aux=no, mot=no, pcomp=none, subcat=np|vpto, vform=base
 want	VBP	want	want	agr=1pl|1sg|2pl|2sg|3pl, aux=no, mot=no, pcomp=none, subcat=np|vpto, tense=pres, vform=fin
 wanted	VBD	want	want+ed	aux=no, mot=no, pcomp=none, subcat=np|vpto, tense=past, vform=fin
@@ -1443,6 +1534,7 @@ years	NNS	year	year+s	agr=3pl, case=acc|nom, count=count, init=c, num=pl, sem=cm
 yellow	JJ	yellow	yellow	init=c, quant=no, tmp=no
 yes	UH	yes	yes	
 yesterday	NN	yesterday	yesterday	agr=3sg, case=acc|nom, count=count, init=c, num=sg, sem=cmp|of|other|time, tense=past, tmpn=yes
+yet	RB	yet	yet	init=c, rt=time, tense=perf|pres
 you	PRP	you	you	agr=2pl|2sg, case=acc|nom, sem=cmp|dir|loc|of|other
 young	JJ	young	young	init=c, quant=no, tmp=no
 younger	JJR	young	young+er	init=c

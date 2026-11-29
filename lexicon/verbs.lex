@@ -10,6 +10,7 @@
 #             pp_pp  source + goal PPs         "I flew from Istanbul to London"
 #             vpto   to-infinitive             "I want to go home"
 #             adjp   adjective complement      "The weather has become cold"
+#             np_adjp object + adjective     "Keep the room clean"
 #             np_vp  object + bare infinitive  "Let us visit the museum"
 #   pcomp   prepositions the PP complement may start with ("listen to", "go to")
 #   mot     yes for directional motion verbs (go, come, ...): location PPs ("in the school")
@@ -68,7 +69,7 @@ win        past=won dbl                subcat=np|intr
 build      past=built                  subcat=np
 clean                                  subcat=np|intr
 wash                                   subcat=np|intr
-carry                                  subcat=np
+carry                                  subcat=np|np_pp pcomp=to|into|onto
 call                                   subcat=np
 answer                                 subcat=np|intr
 ask                                    subcat=np|np_np|intr
@@ -97,7 +98,16 @@ hope                                   subcat=intr|vpto
 # --- linking verbs and object + bare infinitive
 become     past=became ppart=become    subcat=adjp|np
 let        past=let dbl                subcat=np_vp
+get        past=got ppart=gotten dbl   subcat=adjp|np
+keep       past=kept                   subcat=np|np_adjp
+smell                                  subcat=adjp|intr|np
 # --- more transitive verbs
+choose     past=chose ppart=chosen     subcat=np|intr
+invite                                 subcat=np|np_pp pcomp=to
+display                                subcat=np
+publish                                subcat=np
+serve                                  subcat=np|np_np|intr
+ring       past=rang ppart=rung        subcat=intr|np
 feed       past=fed                    subcat=np|np_np
 damage                                 subcat=np
 discuss                                subcat=np

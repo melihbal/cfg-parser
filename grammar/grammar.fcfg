@@ -27,11 +27,13 @@
 #    vform   base fin ing en pass inf (verb form required by auxiliaries)
 #    tense   past pres fut (time adverbials must match the verb's tense)
 #    aux     no | be | have | do (main verb vs. auxiliary)
-#    subcat  verb complement frame: intr np np_np pp np_pp pp_pp vpto adjp np_vp
+#    subcat  verb complement frame: intr np np_np pp np_pp pp_pp vpto adjp np_adjp np_vp
 #    pcomp   prepositions the verb's PP complement can start with
 #    pf, pt  preposition form and PP type (loc dir time other of cmp)
 #    sem     semantic class of a noun, restricts PP type
 #    init    v | c: first sound of a word (a/an agreement: "an old box", "*a interesting book")
+#    neg     yes if the VP contains a negative adverb ("never"); "not" cannot be
+#            added to it ("*does not never visit")
 #    cmp     yes for bare noun sequences, which can be compound modifiers (Nominal -> Nominal Noun)
 #    mot     motion verb (no location adjuncts)
 #    gap     np if the VP is missing its object (wh-questions, passive),
@@ -48,8 +50,8 @@
 @define V    = VB|VBZ|VBP|VBD|VBN|VBG
 @define VFIN = VBZ|VBP|VBD
 @define VH   = vform=?vf, tense=?tn, agr=?ag
-@define VA   = vform=?vf, tense=?tn, agr=?ag, gap=?g, mot=?mt, hd=?hd:main|cop|ex, ord=?o
-@define VAPP = vform=?vf, tense=?tn, agr=?ag, gap=?g, hd=?hd:main|cop|ex, ord=?o
+@define VA   = vform=?vf, tense=?tn, agr=?ag, gap=?g, mot=?mt, hd=?hd:main|cop|ex, ord=?o, neg=?ng
+@define VAPP = vform=?vf, tense=?tn, agr=?ag, gap=?g, hd=?hd:main|cop|ex, ord=?o, neg=?ng
 @define NOMF = agr=?ag, case=?c, sem=?s, num=?n, count=?k
 @define NF   = agr=?ag, case=?c, sem=?s, num=?n
 
@@ -72,7 +74,7 @@ S[type=decl, tense=?tn] -> PP[pt=time] S[type=decl, tense=?tn]
 # imperative: no subject, base form, no past time reference
 S[type=imp] -> (UH) VP[vform=base, tense=pres|fut, gap=no]
 S[type=imp] -> VP[vform=base, tense=pres|fut, gap=no] UH
-S[type=imp] -> (UH) VB[aux=do] RB[rt=neg] VP[vform=base, tense=pres|fut, gap=no, hd=main|cop]
+S[type=imp] -> (UH) VB[aux=do] RB[rt=neg] VP[vform=base, tense=pres|fut, gap=no, hd=main|cop, neg=no]
 
 # yes/no questions: subject-auxiliary inversion
 SQ[gap=?g, tense=?tn] -> MD[tense=?tn] NP[case=nom] VP[vform=base, tense=?tn, gap=?g]
@@ -91,6 +93,7 @@ SBARQ -> WHNP[case=acc] SQ[gap=np]                       # What did you buy _ ?
 SBARQ -> WHNP[case=nom, agr=?ag] VP[vform=fin, agr=?ag, gap=no]   # Who came?
 
 WHADVP[wtype=?w] -> WRB[wtype=?w]
+WHADVP[wtype=deg] -> WRB[wtype=deg] RB[rt=freq|manner]          # How often, How quickly
 WHNP[case=?c, agr=?ag] -> WP[case=?c, agr=?ag]
 WHNP[agr=?ag] -> WDT|WP$ NOM[agr=?ag]
 WHNP[agr=?ag] -> WHADJP[num=?n, count=?k] NOM[agr=?ag, num=?n, count=?k]   # How many students
@@ -110,6 +113,8 @@ VP[@VH, mot=?mt, gap=?g, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=v
 VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=pp_pp] PP[pf=from] PP[pf=to|into|toward|towards]
 # linking verbs: "The weather has become cold"
 VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=adjp] ADJP
+# object + adjective: "Keep the room clean"
+VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_adjp] NP[case=acc] ADJP
 # object + bare infinitive: "Let us visit the museum"
 VP[@VH, mot=?mt, gap=no, hd=main, ord=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_vp] NP[case=acc] VP[vform=base, gap=no]
 # object gap (wh-questions "What did you buy?", passive "The book was read")
@@ -143,8 +148,10 @@ VP[@VH, gap=no, hd=coord, ord=main] -> VP[@VH, gap=no, hd=main|cop|aux] CC[ctype
 # The tense of the auxiliary is passed down so that time adverbials inside the
 # lower VP are checked ("*I will help my father yesterday").
 # -----------------------------------------------------------------------------
-VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux, ord=mod] -> MD[tense=?tn] (RB[rt=neg]) VP[vform=base, tense=?tn, gap=?g]
-VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux, ord=main] -> @VFIN[aux=do, tense=?tn, agr=?ag] (RB[rt=neg]) VP[vform=base, tense=?tn, gap=?g, hd=main]
+VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux, ord=mod] -> MD[tense=?tn] VP[vform=base, tense=?tn, gap=?g]
+VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux, ord=mod] -> MD[tense=?tn] RB[rt=neg] VP[vform=base, tense=?tn, gap=?g, neg=no]
+VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux, ord=main] -> @VFIN[aux=do, tense=?tn, agr=?ag] VP[vform=base, tense=?tn, gap=?g, hd=main]
+VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux, ord=main] -> @VFIN[aux=do, tense=?tn, agr=?ag] RB[rt=neg] VP[vform=base, tense=?tn, gap=?g, hd=main, neg=no]
 VP[@VH, gap=?g, hd=aux, ord=perf] -> @V[@VH, aux=have] VP[vform=en, tense=?tn, gap=?g, ord=prog|pass|main]
 VP[@VH, gap=?g, hd=aux, ord=perf] -> @VFIN[@VH, aux=have] RB[rt=neg] VP[vform=en, tense=?tn, gap=?g, ord=prog|pass|main]
 VP[@VH, gap=?g, hd=aux, ord=prog] -> @V[@VH, aux=be] VP[vform=ing, tense=?tn, gap=?g, ord=pass|main]
@@ -160,7 +167,7 @@ VP[vform=pass, tense=?tn, gap=no, hd=aux] -> VP[vform=en, tense=?tn, gap=np, hd=
 # VP adjuncts (only on main-verb / copula VPs, so each adjunct has one site)
 # -----------------------------------------------------------------------------
 VP[@VA] -> VP[@VA] ADVP[rt=time|place|manner|freq|seq|asp, tense=?tn]
-VP[@VA] -> ADVP[rt=freq|manner|asp, tense=?tn] VP[@VA]
+VP[vform=?vf, tense=?tn, agr=?ag, gap=?g, mot=?mt, hd=?hd:main|cop|ex, ord=?o, neg=?ng] -> ADVP[rt=freq|manner|asp, tense=?tn, neg=?ng] VP[vform=?vf, tense=?tn, agr=?ag, gap=?g, mot=?mt, hd=?hd, ord=?o]
 VP[@VA] -> VP[@VA] NP-TMP[tense=?tn]
 # PP adjuncts. Location PPs cannot modify directional motion verbs
 # ("*I went in the school"); the two rules are disjoint on mot.
@@ -211,8 +218,10 @@ ADJP[post=no, init=?i, num=?n, count=?k] -> JJ|JJR|JJS[init=?i, num=?n, count=?k
 ADJP[post=no, init=?i] -> RBR|RBS[init=?i] JJ
 ADJP[post=?p, init=?i] -> RB[rt=deg, init=?i] ADJP[post=?p]
 ADJP[post=yes] -> JJ|JJR PP[pt=other|dir|of|cmp|loc]
+# coordination (predicative only): "clean and quiet"
+ADJP[post=yes] -> ADJP CC[ctype=and|or|but] ADJP
 
-ADVP[rt=?r, tense=?tn] -> RB[rt=?r:time|place|manner|freq|seq|asp, tense=?tn]
+ADVP[rt=?r, tense=?tn, neg=?ng] -> RB[rt=?r:time|place|manner|freq|seq|asp, tense=?tn, neg=?ng]
 ADVP[rt=?r, tense=?tn] -> RB[rt=deg] ADVP[rt=?r:manner|freq|time, tense=?tn]
 
 # The PP type is the preposition's type restricted by the noun's meaning

@@ -21,6 +21,9 @@ boy
 girl
 baby
 family
+grandfather
+grandmother
+singer
 teacher
 student
 doctor
@@ -76,6 +79,8 @@ bridge
 hotel
 restaurant
 cinema
+field
+wall
 # --- things
 present
 gift
@@ -121,6 +126,14 @@ watermelon     count=count|mass
 cake
 sandwich
 toy
+event          sem=time|loc|dir
+painting
+name
+dish
+camera
+light          count=count|mass
+competition    sem=time|loc|dir
+language       count=count|mass
 game
 question
 answer
@@ -190,6 +203,7 @@ year           sem=time
 hour           sem=time
 minute         sem=time
 moment         sem=time
+midnight       sem=time count=count|mass
 summer         sem=time count=count|mass
 winter         sem=time count=count|mass
 spring         sem=time count=count|mass

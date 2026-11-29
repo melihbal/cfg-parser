@@ -50,6 +50,7 @@ the lexicon says otherwise.
 | 11 | Imperatives have no past reference | `tense` | `S[imp] -> VP[vform=base, tense=pres\|fut]` | \*Listen to the music yesterday. |
 | 12 | Existential *there* | `agr` | verb agrees with the NP after it | \*There is books … / \*There are a book … |
 | 13 | Coordination | `agr`, `vform`, `tense` | `X and Y` is `agr=3pl`; coordinated VPs share form and tense | \*I went to the market and buy apples. |
+| 13b | Double negation | `neg` | *never* marks its VP `neg=yes`; `not` only combines with `VP[neg=no]` | \*She does not never visit the museum. |
 | 14 | Sentence type vs. punctuation | `ptype` | `ROOT -> S[decl\|imp] .[decl]`, `ROOT -> SQ .[q]` | \*Will you attend the meeting. |
 
 ### Notes on the trickier cases
@@ -99,6 +100,8 @@ site, which avoids spurious ambiguity between *[will [attend … tonight]]* and
 - Selectional restrictions beyond PP types are not modelled (*\*The table ate the book* parses,
   and so does *\*They laughed on the joke*, with *on the joke* read as a location).
 - Duration NPs without *for* (*I waited an hour*) are not covered.
+- Particle verbs (*turn off the computer*, Penn tag RP), correlative *either … or*,
+  pronominal *one* and years written as digits are not covered.
 - *wh*-questions cover adverbial wh-words, subject *who/what* and object gaps, but not
   preposition stranding (*Who did you listen to?*).
 - No sub-clauses (by design of the project).

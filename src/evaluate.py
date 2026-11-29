@@ -107,7 +107,9 @@ def judgements(parser, verbose: bool = False) -> Tuple[int, int, int, int]:
 
 
 def heldout(parser, verbose: bool = False) -> None:
-    for name, want_ok in (("heldout_grammatical.txt", True), ("heldout_ungrammatical.txt", False)):
+    sets = [(f"{prefix}_grammatical.txt", True) for prefix in ("heldout", "heldout2")]
+    sets += [(f"{prefix}_ungrammatical.txt", False) for prefix in ("heldout", "heldout2")]
+    for name, want_ok in sorted(sets):
         path = TESTS / name
         if not path.exists():
             continue

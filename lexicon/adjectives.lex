@@ -4,6 +4,10 @@
 
 beautiful
 little
+open
+heavy          grade
+final
+useful
 historical
 national
 loud           grade

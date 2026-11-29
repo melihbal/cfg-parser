@@ -72,9 +72,12 @@ Mary has already finished her mathematics homework.
 We visited the museum after lunch.
 The train arrived very late.
 The weather has become cold.
+My sister has never visited Europe before.
+I was tired and hungry.
 # --- imperatives
 Try to sleep.
 Let us visit the museum tomorrow.
+Keep the room clean and quiet.
 Open the window please.
 Please close the door.
 Don't be late.
@@ -97,3 +100,4 @@ What do you want to buy?
 Where did you put the book?
 How many students came to the party?
 How much money do you need?
+How often does your brother visit the museum?

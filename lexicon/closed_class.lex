@@ -220,7 +220,7 @@ always     RB   rt=freq
 often      RB   rt=freq
 usually    RB   rt=freq
 sometimes  RB   rt=freq
-never      RB   rt=freq
+never      RB   rt=freq neg=yes
 rarely     RB   rt=freq
 seldom     RB   rt=freq
 frequently RB   rt=freq
@@ -240,6 +240,10 @@ later      RB   rt=time tense=past|fut
 late       RB   rt=time
 # asp: aspectual adverbs, can also stand before the verb ("has already finished")
 already    RB   rt=asp tense=past|pres|perf
+ever       RB   rt=asp
+yet        RB   rt=time tense=pres|perf
+before     RB   rt=time tense=past|perf
+overnight  RB   rt=time
 recently   RB   rt=asp tense=past|pres|perf
 lately     RB   rt=time tense=past|pres|perf
 early      RB   rt=time

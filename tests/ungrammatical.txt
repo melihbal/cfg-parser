@@ -68,3 +68,6 @@ How many money do you need?
 # --- present perfect vs. time adverbials
 Mary has finished her homework yesterday.
 She has arrived tomorrow.
+# --- double negation
+She does not never visit the museum.
+I will not never go there.
