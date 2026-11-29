@@ -1,0 +1,195 @@
+# =============================================================================
+#  Feature-based context-free grammar for simple English sentences
+#  CMPE 561 - Application Project 2
+# =============================================================================
+#
+#  Covers single-clause SVO sentences (no sub-clauses):
+#    declaratives   "I bought a present for my friend yesterday."
+#    imperatives    "Do not listen to loud music."
+#    yes/no qs      "Will you attend the meeting tonight?"
+#    wh-questions   "When did you come here lastly?"  "What did you buy?"
+#
+#  Syntax
+#    A[f=v] -> B[g=?x] C|D[h=v1|v2] (E)
+#      ?x        variable shared within the rule (agreement / percolation)
+#      ?x:v1|v2  variable whose value must also be in {v1, v2}
+#      v1|v2     set of allowed values
+#      C|D       category alternatives (one rule per category)
+#      (E)       optional symbol
+#    @NAME is a text macro defined with "@define NAME = ...".
+#    Lexical categories are Penn Treebank tags; words come from the lexicon.
+#
+#  Features (see agreement/README.md for the full design)
+#    agr     subject-verb agreement: 1sg 2sg 3sg 1pl 2pl 3pl
+#    num     determiner-noun agreement: sg pl
+#    count   count | mass (bare singular NPs only with mass nouns)
+#    case    nom | acc (subject vs. object/prepositional object pronouns)
+#    vform   base fin ing en pass (verb form required by auxiliaries)
+#    tense   past pres fut (time adverbials must match the verb's tense)
+#    aux     no | be | have | do (main verb vs. auxiliary)
+#    subcat  verb complement frame: intr np np_np pp np_pp
+#    pcomp   prepositions the verb's PP complement can start with
+#    pf, pt  preposition form and PP type (loc dir time other of cmp)
+#    sem     semantic class of a noun, restricts PP type
+#    mot     motion verb (no location adjuncts)
+#    gap     np if the VP is missing its object (wh-questions, passive)
+#    hd      main | cop | aux | ex | coord: what heads the VP
+#            (adjuncts attach to main, copula and existential VPs only)
+# =============================================================================
+
+%start ROOT
+
+@define V    = VB|VBZ|VBP|VBD|VBN|VBG
+@define VFIN = VBZ|VBP|VBD
+@define VH   = vform=?vf, tense=?tn, agr=?ag
+@define VA   = vform=?vf, tense=?tn, agr=?ag, gap=?g, mot=?mt, hd=?hd:main|cop|ex
+@define VAPP = vform=?vf, tense=?tn, agr=?ag, gap=?g, hd=?hd:main|cop|ex
+@define NOMF = agr=?ag, case=?c, sem=?s, num=?n, count=?k
+@define NF   = agr=?ag, case=?c, sem=?s, num=?n
+
+# -----------------------------------------------------------------------------
+# Sentence types
+# -----------------------------------------------------------------------------
+ROOT -> S[type=decl|imp] (.[ptype=decl])
+ROOT -> SQ[gap=no] (.[ptype=q])
+ROOT -> SBARQ (.[ptype=q])
+
+# declarative: subject agrees with the finite verb, subject is nominative
+S[type=decl, tense=?tn] -> NP[case=nom, agr=?ag] VP[vform=fin, agr=?ag, tense=?tn, gap=no, hd=main|cop|aux|coord]
+# existential: "be" agrees with the NP after it ("There is a book", "There are books")
+S[type=decl, tense=?tn] -> NP[case=ex] VP[vform=fin, tense=?tn, gap=no, hd=ex]
+# sentence-initial adjuncts: "Yesterday I ...", "In the morning we ..."
+S[type=decl, tense=?tn] -> NP-TMP[tense=?tn] S[type=decl, tense=?tn]
+S[type=decl, tense=?tn] -> ADVP[rt=time|seq|freq, tense=?tn] S[type=decl, tense=?tn]
+S[type=decl, tense=?tn] -> PP[pt=time] S[type=decl, tense=?tn]
+
+# imperative: no subject, base form, no past time reference
+S[type=imp] -> (UH) VP[vform=base, tense=pres|fut, gap=no]
+S[type=imp] -> VP[vform=base, tense=pres|fut, gap=no] UH
+S[type=imp] -> (UH) VB[aux=do] RB[rt=neg] VP[vform=base, tense=pres|fut, gap=no, hd=main|cop]
+
+# yes/no questions: subject-auxiliary inversion
+SQ[gap=?g, tense=?tn] -> MD[tense=?tn] NP[case=nom] VP[vform=base, tense=?tn, gap=?g]
+SQ[gap=?g, tense=?tn] -> @VFIN[aux=do, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] VP[vform=base, tense=?tn, gap=?g, hd=main]
+SQ[gap=?g, tense=?tn] -> @VFIN[aux=have, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] VP[vform=en, tense=?tn, gap=?g]
+SQ[gap=?g, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] VP[vform=ing|pass, tense=?tn, gap=?g]
+SQ[gap=no, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] NP[case=nom|acc]
+SQ[gap=no, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] ADJP
+SQ[gap=no, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] PP[pt=loc|time|other]
+SQ[gap=no, tense=?tn] -> @VFIN[aux=be, tense=?tn, agr=?ag] NP[case=nom, agr=?ag] ADVP[rt=place]
+
+# wh-questions
+SBARQ -> WHADVP SQ[gap=no]                               # When did you come here?
+SBARQ -> WHNP[case=acc] SQ[gap=np]                       # What did you buy _ ?
+SBARQ -> WHNP[case=nom, agr=?ag] VP[vform=fin, agr=?ag, gap=no]   # Who came?
+
+WHADVP -> WRB
+WHNP[case=?c, agr=?ag] -> WP[case=?c, agr=?ag]
+WHNP[agr=?ag] -> WDT|WP$ NOM[agr=?ag]
+
+# -----------------------------------------------------------------------------
+# Verb phrases headed by a main verb: subcategorisation
+# -----------------------------------------------------------------------------
+VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=intr]
+VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np] NP[case=acc]
+VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_np] NP[case=acc] NP[case=acc]
+VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=pp, pcomp=?pf] PP[pf=?pf]
+VP[@VH, mot=?mt, gap=no, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_pp, pcomp=?pf] NP[case=acc] PP[pf=?pf]
+# object gap (wh-questions "What did you buy?", passive "The book was read")
+VP[@VH, mot=?mt, gap=np, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np]
+VP[@VH, mot=?mt, gap=np, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_np] NP[case=acc]
+VP[@VH, mot=?mt, gap=np, hd=main] -> @V[@VH, aux=no, mot=?mt, subcat=np_pp, pcomp=?pf] PP[pf=?pf]
+
+# -----------------------------------------------------------------------------
+# Copula "be": NP, ADJP, PP or place adverb as predicate
+# -----------------------------------------------------------------------------
+VP[@VH, mot=no, gap=no, hd=cop] -> @V[@VH, aux=be] NP[case=nom|acc]
+VP[@VH, mot=no, gap=no, hd=cop] -> @V[@VH, aux=be] ADJP
+VP[@VH, mot=no, gap=no, hd=cop] -> @V[@VH, aux=be] PP[pt=loc|time|other]
+VP[@VH, mot=no, gap=no, hd=cop] -> @V[@VH, aux=be] ADVP[rt=place]
+VP[@VH, mot=no, gap=no, hd=cop] -> @VFIN[@VH, aux=be] RB[rt=neg] NP[case=nom|acc]
+VP[@VH, mot=no, gap=no, hd=cop] -> @VFIN[@VH, aux=be] RB[rt=neg] ADJP
+VP[@VH, mot=no, gap=no, hd=cop] -> @VFIN[@VH, aux=be] RB[rt=neg] PP[pt=loc|time|other]
+
+# existential "there": the verb agrees with the following NP
+VP[vform=fin, tense=?tn, agr=?ag, mot=no, gap=no, hd=ex] -> @VFIN[aux=be, tense=?tn, agr=?ag] (RB[rt=neg]) NP[agr=?ag]
+
+# VP coordination: conjuncts share form, tense and agreement
+VP[@VH, gap=no, hd=coord] -> VP[@VH, gap=no, hd=main|cop|aux] CC[ctype=and|or|but] VP[@VH, gap=no, hd=main|cop|aux]
+
+# -----------------------------------------------------------------------------
+# Auxiliaries. Each one fixes the form of the VP it takes:
+#   modal + base, do + base, have + past participle, be + -ing, be + passive.
+# The tense of the auxiliary is passed down so that time adverbials inside the
+# lower VP are checked ("*I will help my father yesterday").
+# -----------------------------------------------------------------------------
+VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux] -> MD[tense=?tn] (RB[rt=neg]) VP[vform=base, tense=?tn, gap=?g]
+VP[vform=fin, tense=?tn, agr=?ag, gap=?g, hd=aux] -> @VFIN[aux=do, tense=?tn, agr=?ag] (RB[rt=neg]) VP[vform=base, tense=?tn, gap=?g, hd=main]
+VP[@VH, gap=?g, hd=aux] -> @V[@VH, aux=have] VP[vform=en, tense=?tn, gap=?g]
+VP[@VH, gap=?g, hd=aux] -> @VFIN[@VH, aux=have] RB[rt=neg] VP[vform=en, tense=?tn, gap=?g]
+VP[@VH, gap=?g, hd=aux] -> @V[@VH, aux=be] VP[vform=ing, tense=?tn, gap=?g]
+VP[@VH, gap=?g, hd=aux] -> @VFIN[@VH, aux=be] RB[rt=neg] VP[vform=ing, tense=?tn, gap=?g]
+VP[@VH, gap=no, hd=aux] -> @V[@VH, aux=be] VP[vform=pass, tense=?tn]
+VP[@VH, gap=no, hd=aux] -> @VFIN[@VH, aux=be] RB[rt=neg] VP[vform=pass, tense=?tn]
+# passive participle phrase = past participle VP with its object missing
+VP[vform=pass, tense=?tn, gap=no, hd=aux] -> VP[vform=en, tense=?tn, gap=np, hd=main]
+
+# -----------------------------------------------------------------------------
+# VP adjuncts (only on main-verb / copula VPs, so each adjunct has one site)
+# -----------------------------------------------------------------------------
+VP[@VA] -> VP[@VA] ADVP[rt=time|place|manner|freq|seq, tense=?tn]
+VP[@VA] -> ADVP[rt=freq|manner, tense=?tn] VP[@VA]
+VP[@VA] -> VP[@VA] NP-TMP[tense=?tn]
+# PP adjuncts. Location PPs cannot modify directional motion verbs
+# ("*I went in the school"); the two rules are disjoint on mot.
+VP[@VAPP, mot=?mt:no]  -> VP[@VAPP, mot=?mt:no]  PP[pt=time|other|loc]
+VP[@VAPP, mot=?mt:yes] -> VP[@VAPP, mot=?mt:yes] PP[pt=time|other]
+
+# -----------------------------------------------------------------------------
+# Noun phrases
+# -----------------------------------------------------------------------------
+NP[@NF] -> DT[num=?n, count=?k] NOM[@NOMF]
+NP[@NF] -> DT[num=?n, count=?k] CD[num=?n] NOM[@NOMF]
+NP[@NF] -> PRP$ NOM[@NOMF]
+NP[@NF] -> NP POS NOM[@NOMF]
+NP[@NF] -> CD[num=?n] NOM[@NOMF]
+NP[@NF] -> PDT[num=?n] NP[@NF]
+# bare NPs: plurals ("historical novels") and mass nouns ("loud music")
+NP[agr=?ag, case=?c, sem=?s, num=?n] -> NOM[agr=?ag, case=?c, sem=?s, num=?n:pl]
+NP[agr=?ag, case=?c, sem=?s, num=?n] -> NOM[agr=?ag, case=?c, sem=?s, num=?n:sg, count=mass]
+NP[@NF] -> NNP|NNPS[@NF]
+NP[ex=yes, case=ex] -> EX          # case=ex: never an ordinary subject/object
+NP[agr=?ag, case=?c, sem=?s] -> PRP[agr=?ag, case=?c, sem=?s]
+# coordination: "X and Y" is plural
+NP[agr=3pl, num=pl, case=?c] -> NP[case=?c] CC[ctype=and] NP[case=?c]
+NP[agr=?ag, num=?n, case=?c] -> NP[case=?c] CC[ctype=or|nor] NP[case=?c, agr=?ag, num=?n]
+
+# temporal NPs: "yesterday", "tonight", "every night", "last week"
+NP-TMP[tense=?tn] -> NN[tmpn=yes, tense=?tn]
+NP-TMP[tense=?tn] -> DT|JJ[tmp=yes, tense=?tn, num=?n] NN|NNS|NNP[sem=time, tmpn=no, num=?n]
+
+# nominal (N-bar): head noun with modifiers
+NOM[@NOMF] -> NN|NNS[@NOMF, tmpn=no]
+NOM[@NOMF] -> ADJP[post=no] NOM[@NOMF]
+NOM[@NOMF] -> NN[tmpn=no] NOM[@NOMF]
+NOM[@NOMF] -> NOM[@NOMF] PP[pt=of]
+# other PPs inside NPs ("the man with the red car"); the higher cost makes the
+# parser prefer attaching an ambiguous PP to the verb phrase
+NOM[@NOMF] -> NOM[@NOMF] PP[pt=loc|other]   {cost=1.5}
+NOM[agr=3pl, num=pl, count=count, case=?c] -> NOM[case=?c] CC[ctype=and] NOM[case=?c]
+
+# -----------------------------------------------------------------------------
+# Adjective, adverb and prepositional phrases
+# -----------------------------------------------------------------------------
+ADJP[post=no] -> JJ|JJR|JJS
+ADJP[post=no] -> RBR|RBS JJ
+ADJP[post=?p] -> RB[rt=deg] ADJP[post=?p]
+ADJP[post=yes] -> JJ|JJR PP[pt=other|dir|of|cmp|loc]
+
+ADVP[rt=?r, tense=?tn] -> RB[rt=?r:time|place|manner|freq|seq, tense=?tn]
+ADVP[rt=?r] -> RB[rt=deg] ADVP[rt=?r:manner|freq]
+
+# The PP type is the preposition's type restricted by the noun's meaning
+# (sem = PP types a noun can occur in): "in the school" -> loc,
+# "in the morning" -> time.
+PP[pf=?f, pt=?t] -> IN|TO[pf=?f, pt=?t] NP[case=acc, sem=?t]
