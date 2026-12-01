@@ -1,9 +1,6 @@
-"""Write the generated resources (e.g. for report appendices).
+"""Write lexicon/full_lexicon.tsv and grammar/grammar_cnf.txt.
 
     python -m src.export
-
-* ``lexicon/full_lexicon.tsv``  every word form with tag, lemma, analysis, features
-* ``grammar/grammar_cnf.txt``   the grammar after macro/optional expansion and binarisation
 """
 
 from __future__ import annotations

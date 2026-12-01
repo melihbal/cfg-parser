@@ -1,15 +1,4 @@
-"""Evaluation of the parser.
-
-1. PARSEVAL against hand-annotated gold trees (``tests/gold.mrg``):
-   labelled precision, recall and F1 over constituents, average crossing
-   brackets, exact match and POS-tag accuracy. Following evalb, the
-   preterminal (POS) level and the ROOT node are not counted as constituents.
-2. Grammaticality judgements: the share of well-formed sentences accepted
-   (``tests/grammatical.txt``) and ill-formed sentences rejected
-   (``tests/ungrammatical.txt``).
-3. The same on the held-out sets (``tests/heldout_*.txt``, written by another
-   LLM without access to the grammar). Sentences with out-of-vocabulary words
-   are counted separately.
+"""Evaluation: PARSEVAL on tests/gold.mrg and accept/reject accuracy on the test sets.
 
     python -m src.evaluate [-v]
 """

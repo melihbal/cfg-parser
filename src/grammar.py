@@ -1,26 +1,7 @@
-"""Loading the feature-based CFG and converting it to (extended) CNF.
+"""Grammar loader and CNF conversion (binarisation; unary rules are kept).
 
-Grammar file syntax (see ``grammar/grammar.fcfg``)::
-
-    %start ROOT                      start symbol
-    @define VH = vform=?vf, tense=?tn  text macro, used as @VH
-    LHS[f=v] -> A[f=?x] B|C[g=v1|v2] (D)
-
-* ``?x``          feature variable shared inside one rule
-* ``v1|v2``       value set (disjunction) inside a feature
-* ``B|C[...]``    category alternatives: one rule per category
-* ``(D)``         optional symbol: rules with and without it
-* ``{cost=1.5}``  at the end of a rule: cost used to rank ambiguous parses
-                  (default 1 per node; the cheapest tree is returned)
-
-Lexical categories (Penn Treebank tags) never occur on a left-hand side.
-Words are attached to them through the lexicon.
-
-CNF conversion: rules with more than two right-hand-side symbols are
-binarised with hidden symbols (``@<rule>.<k>``). Variables shared across the
-split have to survive it, so each hidden symbol carries every variable of the
-original rule as a feature (``_x=?x``). Unary rules are kept, and the parser
-applies them with a unary closure in each chart cell.
+Syntax: ?x variable, v1|v2 value set, B|C category alternatives, (D) optional
+symbol, @NAME macro, {cost=N} rule cost. See grammar/grammar.fcfg.
 """
 
 from __future__ import annotations

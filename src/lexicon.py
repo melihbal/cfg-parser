@@ -1,25 +1,7 @@
-"""The lexicon, together with the simulated morphological analyser.
+"""Lexicon and simulated morphological analyser.
 
-The project description lets us assume that a morphological analyser and
-disambiguator run before the parser. This module plays that role. It turns
-a compact source lexicon (``lexicon/*.lex``) into a full-form lexicon:
-
-    surface word -> [(Penn Treebank tag, lemma, morphological analysis, features)]
-
-Source files
-------------
-``closed_class.lex``  one line per word form:  ``word TAG feat=val ...``
-``nouns.lex``         ``lemma [pl=FORM] feat=val ...``  -> NN, NNS
-``verbs.lex``         ``lemma [3sg= past= ppart= ing=] [dbl] feat=val ...``
-                      -> VB, VBP, VBZ, VBD, VBN, VBG
-``adjectives.lex``    ``lemma [grade] [comp= sup=] [dbl] feat=val ...``  -> JJ (JJR, JJS)
-``adverbs.lex``       ``word TAG feat=val ...`` (same format as closed class)
-``proper_nouns.lex``  ``word TAG feat=val ...``
-
-Regular inflections are produced by spelling rules. Irregular forms are
-listed explicitly. Morphological analyses use abstract morphemes, e.g.
-``friends -> friend+s``, ``watched -> watch+ed`` (past) or ``watch+en``
-(past participle), ``went -> go+ed``, ``going -> go+ing``.
+Builds the full-form lexicon (word -> tag, lemma, analysis, features) from the
+lexicon/*.lex files; regular inflections come from spelling rules.
 """
 
 from __future__ import annotations

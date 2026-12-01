@@ -1,18 +1,6 @@
-"""Feature bundles and unification used for agreement checking.
+"""Feature bundles (feature -> set of values) and unification (set intersection).
 
-A *feature bundle* maps feature names to value sets (frozensets of atomic
-values), e.g. ``{"agr": {"3sg"}, "case": {"nom", "acc"}}``.
-
-* A value set lists the values a constituent is still compatible with, so
-  "you" is ``agr=2sg|2pl`` and "the" is ``num=sg|pl``.
-* A feature that is missing from a bundle is unconstrained (any value).
-* Unifying two value sets is set intersection. An empty intersection is a
-  clash, and the rule application fails.
-
-Grammar rules attach feature *patterns* to their symbols. A pattern value is
-either a constant value set or a variable (written ``?x``). A variable used on
-several symbols of the same rule forces those constituents to agree, and its
-value is copied to the left-hand side (feature percolation).
+A missing feature is unconstrained; ?x in a rule pattern is a shared variable.
 """
 
 from __future__ import annotations

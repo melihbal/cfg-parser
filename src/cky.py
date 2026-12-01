@@ -1,24 +1,7 @@
-"""CKY parser with feature unification.
+"""CKY parser with feature unification and unary closure.
 
-This is an ordinary bottom-up CKY parser over the binarised grammar, with
-two extensions:
-
-1. **Features.** Every chart entry is a category plus a feature bundle. A rule
-   ``A -> B C`` applies to entries B and C only if their features unify with
-   the rule's patterns. The resulting A gets the features that the shared
-   variables carry up. Two entries with the same category and features in the
-   same cell are merged, so the chart stays a packed forest.
-2. **Unary rules.** After a cell is filled, unary rules are applied until no
-   new entry appears (unary closure).
-
-Agreement violations therefore stop the offending constituents from being
-built at all, and an ill-formed sentence gets no ROOT entry.
-
-When a sentence is ambiguous, ``best_tree`` returns the cheapest derivation:
-every node costs 1 unless its rule says otherwise (``{cost=..}`` in the
-grammar), so by default the tree with the fewest nodes wins (ties: first
-derivation found). ``count_trees`` returns the
-number of distinct trees.
+Ambiguous sentences: the cheapest tree is returned (each node costs 1 unless
+the rule gives a {cost=..}).
 """
 
 from __future__ import annotations

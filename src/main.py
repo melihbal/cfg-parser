@@ -1,8 +1,8 @@
 """Command-line interface.
 
     python -m src.main "I enjoy historical novels."
-    python -m src.main --features --all "Will you attend the meeting tonight?"
-    python -m src.main -f tests/sentences.txt
+    python -m src.main --features --all "sentence"
+    python -m src.main -f tests/grammatical.txt
     python -m src.main                       # interactive
 """
 
